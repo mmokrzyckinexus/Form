@@ -85,7 +85,7 @@ namespace Form.Controllers
             _configuration = configuration;
             _env = env;
 
-            try
+            /*try
             {
                 var configured = _configuration.GetSection("AvailableQuestions").Get<List<SectionQuestionModel>>();
                 if (configured != null && configured.Count > 0)
@@ -101,58 +101,33 @@ namespace Form.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to load AvailableQuestions from configuration.");
-            }
+            }*/
 
-            /*try
+            try
             {
-                var candidate = new[]
-                {
-                    Path.Combine(_env.ContentRootPath, "questions.json")
-                }.Where(p => !string.IsNullOrEmpty(p)).Distinct();
+                var path = Path.Combine(_env.ContentRootPath, "questions.json");
 
-                string found = null;
-                foreach (var path in candidate)
+                if (!System.IO.File.Exists(path))
                 {
-                    _logger.LogInformation("Checking for questions.json at: {Path}", path);
-                    if (System.IO.File.Exists(path))
-                    {
-                        found = path;
-                        break;
-                    }
-                }
-                if (found == null)
-                {
-                    _logger.LogError("questions.json not found in any expected location.");
+                    _logger.LogError("questions.json not found at expected location: {Path}", path);
                     throw new FileNotFoundException("questions.json not found.");
                 }
 
-                //var dataFile = Path.Combine(_env.ContentRootPath, "Data", "questions.json");
-                if (System.IO.File.Exists(found))
+                var options = new JsonSerializerOptions
                 {
-                    var jsonData = System.IO.File.ReadAllText(found);
-                    _logger.LogInformation("questions.json size: {Length}", jsonData?.Length ?? 0);
-                    var options = new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    };
+                    PropertyNameCaseInsensitive = true
+                };
 
-                    options.Converters.Add(new JsonStringEnumConverter());
-                    List<SectionQuestionModel>? list = null;
-                    try
-                    {
-                        list = JsonSerializer.Deserialize<List<SectionQuestionModel>>(jsonData, options);
-                    }
-                    catch (JsonException jsonEx)
-                    {
-                        _logger.LogError(jsonEx, "JSON deserialization error for questions.json.");
-                        throw;
-                    }
-                }
+                options.Converters.Add(new JsonStringEnumConverter());
+
+                var quwstions = JsonSerializer.Deserialize<List<SectionQuestionModel>>(System.IO.File.ReadAllText(path), options) ?? throw new InvalidDataException("questions.json did not contain valid data.");
+
+                AvailableQuestions.AddRange(quwstions);
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to load questions from JSON file.");
-            }*/
+            }
         }
 
 

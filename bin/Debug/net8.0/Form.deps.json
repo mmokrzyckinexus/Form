@@ -8,12 +8,13 @@
     ".NETCoreApp,Version=v8.0": {
       "Form/1.0.0": {
         "dependencies": {
-          "Microsoft.Data.SqlClient": "7.1.1",
-          "Microsoft.Graph": "6.8.0",
-          "Microsoft.Identity.Web": "4.16.1",
-          "Microsoft.Identity.Web.GraphServiceClient": "4.16.1",
-          "Microsoft.Identity.Web.UI": "4.16.1",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0"
+          "DocumentFormat.OpenXml": "3.5.1",
+          "Microsoft.Data.SqlClient": "8.0.0",
+          "Microsoft.Graph": "6.12.0",
+          "Microsoft.Identity.Web": "4.18.0",
+          "Microsoft.Identity.Web.GraphServiceClient": "4.18.0",
+          "Microsoft.Identity.Web.UI": "4.18.0",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0"
         },
         "runtime": {
           "Form.dll": {}
@@ -28,7 +29,8 @@
         "runtime": {
           "lib/net8.0/Azure.Core.dll": {
             "assemblyVersion": "1.50.0.0",
-            "fileVersion": "1.5000.25.55604"
+            "fileVersion": "1.5000.25.55604",
+            "localPath": "Azure.Core.dll"
           }
         }
       },
@@ -41,51 +43,82 @@
         "runtime": {
           "lib/net8.0/Azure.Identity.dll": {
             "assemblyVersion": "1.17.2.0",
-            "fileVersion": "1.1700.226.21520"
+            "fileVersion": "1.1700.226.21520",
+            "localPath": "Azure.Identity.dll"
           }
         }
       },
       "Azure.Security.KeyVault.Certificates/4.6.0": {
         "dependencies": {
-          "Azure.Core": "1.50.0"
+          "Azure.Core": "1.50.0",
+          "System.Text.Json": "10.0.15"
         },
         "runtime": {
           "lib/netstandard2.0/Azure.Security.KeyVault.Certificates.dll": {
             "assemblyVersion": "4.6.0.0",
-            "fileVersion": "4.600.24.11403"
+            "fileVersion": "4.600.24.11403",
+            "localPath": "Azure.Security.KeyVault.Certificates.dll"
           }
         }
       },
       "Azure.Security.KeyVault.Secrets/4.6.0": {
         "dependencies": {
-          "Azure.Core": "1.50.0"
+          "Azure.Core": "1.50.0",
+          "System.Text.Json": "10.0.15"
         },
         "runtime": {
           "lib/netstandard2.0/Azure.Security.KeyVault.Secrets.dll": {
             "assemblyVersion": "4.6.0.0",
-            "fileVersion": "4.600.24.11403"
+            "fileVersion": "4.600.24.11403",
+            "localPath": "Azure.Security.KeyVault.Secrets.dll"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml/3.5.1": {
+        "dependencies": {
+          "DocumentFormat.OpenXml.Framework": "3.5.1"
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.dll": {
+            "assemblyVersion": "3.5.1.0",
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.dll"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml.Framework/3.5.1": {
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.Framework.dll": {
+            "assemblyVersion": "3.5.1.0",
+            "fileVersion": "3.5.1.0",
+            "localPath": "DocumentFormat.OpenXml.Framework.dll"
           }
         }
       },
       "Microsoft.AspNetCore.Authentication.JwtBearer/8.0.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0"
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53112"
+            "fileVersion": "8.0.23.53112",
+            "localPath": "Microsoft.AspNetCore.Authentication.JwtBearer.dll"
           }
         }
       },
       "Microsoft.AspNetCore.Authentication.OpenIdConnect/8.0.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0"
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Authentication.OpenIdConnect.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53112"
+            "fileVersion": "8.0.23.53112",
+            "localPath": "Microsoft.AspNetCore.Authentication.OpenIdConnect.dll"
           }
         }
       },
@@ -93,7 +126,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Cryptography.Internal.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.123.58008"
+            "fileVersion": "8.0.123.58008",
+            "localPath": "Microsoft.AspNetCore.Cryptography.Internal.dll"
           }
         }
       },
@@ -101,15 +135,16 @@
         "dependencies": {
           "Microsoft.AspNetCore.Cryptography.Internal": "8.0.1",
           "Microsoft.AspNetCore.DataProtection.Abstractions": "8.0.1",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
-          "Microsoft.Extensions.Options": "8.0.2",
-          "System.Security.Cryptography.Xml": "8.0.4"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Options": "10.0.15",
+          "System.Security.Cryptography.Xml": "8.0.5"
         },
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.DataProtection.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.123.58008"
+            "fileVersion": "8.0.123.58008",
+            "localPath": "Microsoft.AspNetCore.DataProtection.dll"
           }
         }
       },
@@ -117,7 +152,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.DataProtection.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.123.58008"
+            "fileVersion": "8.0.123.58008",
+            "localPath": "Microsoft.AspNetCore.DataProtection.Abstractions.dll"
           }
         }
       },
@@ -125,191 +161,240 @@
         "runtime": {
           "lib/netstandard2.1/Microsoft.Bcl.AsyncInterfaces.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "fileVersion": "8.0.23.53103",
+            "localPath": "Microsoft.Bcl.AsyncInterfaces.dll"
           }
         }
       },
-      "Microsoft.Bcl.Cryptography/10.0.2": {
+      "Microsoft.Bcl.Cryptography/10.0.15": {
         "dependencies": {
-          "System.Formats.Asn1": "10.0.2"
+          "System.Formats.Asn1": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Bcl.Cryptography.dll": {
-            "assemblyVersion": "10.0.0.2",
-            "fileVersion": "10.0.225.61305"
+            "assemblyVersion": "10.0.0.15",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Bcl.Cryptography.dll"
           }
         }
       },
-      "Microsoft.Data.SqlClient/7.1.1": {
+      "Microsoft.Bcl.TimeProvider/10.0.15": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Bcl.TimeProvider.dll": {
+            "assemblyVersion": "10.0.0.15",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Bcl.TimeProvider.dll"
+          }
+        }
+      },
+      "Microsoft.Data.SqlClient/8.0.0": {
         "dependencies": {
-          "Microsoft.Bcl.Cryptography": "10.0.2",
-          "Microsoft.Data.SqlClient.Extensions.Abstractions": "7.1.1",
-          "Microsoft.Data.SqlClient.Internal.Logging": "7.1.1",
-          "Microsoft.Data.SqlClient.SNI.runtime": "7.1.0",
-          "Microsoft.Extensions.Caching.Memory": "8.0.1",
-          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
+          "Microsoft.Bcl.Cryptography": "10.0.15",
+          "Microsoft.Bcl.TimeProvider": "10.0.15",
+          "Microsoft.Data.SqlClient.Extensions.Abstractions": "8.0.0",
+          "Microsoft.Data.SqlClient.Internal.Logging": "8.0.0",
+          "Microsoft.Data.SqlClient.SNI.runtime": "8.0.0",
+          "Microsoft.Extensions.Caching.Memory": "10.0.15",
           "Microsoft.SqlServer.Server": "1.0.0",
-          "System.Configuration.ConfigurationManager": "8.0.1",
-          "System.Security.Cryptography.Pkcs": "8.0.1"
+          "System.Configuration.ConfigurationManager": "10.0.15",
+          "System.Security.Cryptography.Pkcs": "10.0.15",
+          "System.Text.Json": "10.0.15",
+          "System.Threading.Channels": "10.0.15",
+          "System.Threading.RateLimiting": "10.0.15"
         },
         "runtime": {
-          "lib/net8.0/Microsoft.Data.SqlClient.dll": {
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.1.1.26272"
-          }
-        },
-        "resources": {
-          "lib/net8.0/cs/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "cs"
-          },
-          "lib/net8.0/de/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "de"
-          },
-          "lib/net8.0/es/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "es"
-          },
-          "lib/net8.0/fr/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "fr"
-          },
-          "lib/net8.0/it/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "it"
-          },
-          "lib/net8.0/ja/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "ja"
-          },
-          "lib/net8.0/ko/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "ko"
-          },
-          "lib/net8.0/pl/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "pl"
-          },
-          "lib/net8.0/pt-BR/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "pt-BR"
-          },
-          "lib/net8.0/ru/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "ru"
-          },
-          "lib/net8.0/tr/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "tr"
-          },
-          "lib/net8.0/zh-Hans/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "zh-Hans"
-          },
-          "lib/net8.0/zh-Hant/Microsoft.Data.SqlClient.resources.dll": {
-            "locale": "zh-Hant"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/unix/lib/net8.0/Microsoft.Data.SqlClient.dll": {
-            "rid": "unix",
-            "assetType": "runtime",
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.1.1.26272"
-          },
-          "runtimes/win/lib/net8.0/Microsoft.Data.SqlClient.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.1.1.26272"
+          "lib/netstandard2.0/Microsoft.Data.SqlClient.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.dll"
           }
         }
       },
-      "Microsoft.Data.SqlClient.Extensions.Abstractions/7.1.1": {
+      "Microsoft.Data.SqlClient.Extensions.Abstractions/8.0.0": {
         "dependencies": {
-          "Microsoft.Data.SqlClient.Internal.Logging": "7.1.1"
+          "Microsoft.Data.SqlClient.Internal.Logging": "8.0.0",
+          "System.Configuration.ConfigurationManager": "10.0.15"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.Data.SqlClient.Extensions.Abstractions.dll": {
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.1.1.26272"
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.Extensions.Abstractions.dll"
+          }
+        },
+        "resources": {
+          "lib/netstandard2.0/cs/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "cs",
+            "localPath": "cs/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/de/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "de",
+            "localPath": "de/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/es/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "es",
+            "localPath": "es/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/fr/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "fr",
+            "localPath": "fr/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/it/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "it",
+            "localPath": "it/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/ja/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "ja",
+            "localPath": "ja/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/ko/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "ko",
+            "localPath": "ko/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/pl/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "pl",
+            "localPath": "pl/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/pt-BR/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "pt-BR",
+            "localPath": "pt-BR/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/ru/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "ru",
+            "localPath": "ru/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/tr/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "tr",
+            "localPath": "tr/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/zh-Hans/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
+          },
+          "lib/netstandard2.0/zh-Hant/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll": {
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll"
           }
         }
       },
-      "Microsoft.Data.SqlClient.Internal.Logging/7.1.1": {
+      "Microsoft.Data.SqlClient.Internal.Logging/8.0.0": {
         "runtime": {
           "lib/netstandard2.0/Microsoft.Data.SqlClient.Internal.Logging.dll": {
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.1.1.26272"
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.26330",
+            "localPath": "Microsoft.Data.SqlClient.Internal.Logging.dll"
           }
         }
       },
-      "Microsoft.Data.SqlClient.SNI.runtime/7.1.0": {
+      "Microsoft.Data.SqlClient.SNI.runtime/8.0.0": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "7.1.0.0"
+            "fileVersion": "8.0.0.0",
+            "localPath": "runtimes/win-arm64/native/Microsoft.Data.SqlClient.SNI.dll"
           },
           "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "7.1.0.0"
+            "fileVersion": "8.0.0.0",
+            "localPath": "runtimes/win-x64/native/Microsoft.Data.SqlClient.SNI.dll"
           },
           "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "7.1.0.0"
+            "fileVersion": "8.0.0.0",
+            "localPath": "runtimes/win-x86/native/Microsoft.Data.SqlClient.SNI.dll"
           }
         }
       },
-      "Microsoft.Extensions.Caching.Memory/8.0.1": {
+      "Microsoft.Extensions.Caching.Abstractions/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
-          "Microsoft.Extensions.Options": "8.0.2"
+          "Microsoft.Extensions.Primitives": "10.0.15"
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.Caching.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Caching.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Caching.Memory/10.0.15": {
+        "dependencies": {
+          "Microsoft.Extensions.Caching.Abstractions": "10.0.15",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Options": "10.0.15",
+          "Microsoft.Extensions.Primitives": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Caching.Memory.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Caching.Memory.dll"
           }
         }
       },
-      "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
+      "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "System.Diagnostics.DiagnosticSource": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Logging.Abstractions.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1325.6609"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
           }
         }
       },
-      "Microsoft.Extensions.Options/8.0.2": {
+      "Microsoft.Extensions.Options/10.0.15": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
+          "Microsoft.Extensions.Primitives": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Extensions.Options.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.224.6711"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Options.dll"
           }
         }
       },
-      "Microsoft.Graph/6.8.0": {
+      "Microsoft.Extensions.Primitives/10.0.15": {
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.Primitives.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "Microsoft.Extensions.Primitives.dll"
+          }
+        }
+      },
+      "Microsoft.Graph/6.12.0": {
         "dependencies": {
           "Microsoft.Graph.Core": "4.0.1"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Graph.dll": {
-            "assemblyVersion": "6.8.0.0",
-            "fileVersion": "6.8.0.0"
+            "assemblyVersion": "6.12.0.0",
+            "fileVersion": "6.12.0.0",
+            "localPath": "Microsoft.Graph.dll"
           }
         }
       },
       "Microsoft.Graph.Core/4.0.1": {
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0",
           "Microsoft.IdentityModel.Validators": "8.23.0",
           "Microsoft.Kiota.Abstractions": "2.0.0",
           "Microsoft.Kiota.Authentication.Azure": "2.0.0",
@@ -322,7 +407,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Graph.Core.dll": {
             "assemblyVersion": "4.0.1.0",
-            "fileVersion": "4.0.1.0"
+            "fileVersion": "4.0.1.0",
+            "localPath": "Microsoft.Graph.Core.dll"
           }
         }
       },
@@ -330,239 +416,259 @@
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Abstractions.dll": {
             "assemblyVersion": "12.7.0.0",
-            "fileVersion": "12.7.0.0"
+            "fileVersion": "12.7.0.0",
+            "localPath": "Microsoft.Identity.Abstractions.dll"
           }
         }
       },
       "Microsoft.Identity.Client/4.90.1": {
         "dependencies": {
-          "Microsoft.IdentityModel.Abstractions": "8.23.0"
+          "Microsoft.IdentityModel.Abstractions": "8.25.0",
+          "System.Diagnostics.DiagnosticSource": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Client.dll": {
             "assemblyVersion": "4.90.1.0",
-            "fileVersion": "4.90.1.0"
+            "fileVersion": "4.90.1.0",
+            "localPath": "Microsoft.Identity.Client.dll"
           }
         }
       },
       "Microsoft.Identity.Client.Extensions.Msal/4.83.1": {
         "dependencies": {
           "Microsoft.Identity.Client": "4.90.1",
-          "System.Security.Cryptography.ProtectedData": "8.0.0"
+          "System.Security.Cryptography.ProtectedData": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Client.Extensions.Msal.dll": {
             "assemblyVersion": "4.83.1.0",
-            "fileVersion": "4.83.1.0"
+            "fileVersion": "4.83.1.0",
+            "localPath": "Microsoft.Identity.Client.Extensions.Msal.dll"
           }
         }
       },
-      "Microsoft.Identity.Web/4.16.1": {
+      "Microsoft.Identity.Web/4.18.0": {
         "dependencies": {
-          "Microsoft.Identity.Web.Certificate": "4.16.1",
-          "Microsoft.Identity.Web.Certificateless": "4.16.1",
-          "Microsoft.Identity.Web.TokenAcquisition": "4.16.1",
-          "Microsoft.Identity.Web.TokenCache": "4.16.1",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
+          "Microsoft.Identity.Web.Certificate": "4.18.0",
+          "Microsoft.Identity.Web.Certificateless": "4.18.0",
+          "Microsoft.Identity.Web.TokenAcquisition": "4.18.0",
+          "Microsoft.Identity.Web.TokenCache": "4.18.0",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0",
           "Microsoft.IdentityModel.Validators": "8.23.0",
-          "System.IdentityModel.Tokens.Jwt": "8.23.0"
+          "System.IdentityModel.Tokens.Jwt": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.Certificate/4.16.1": {
+      "Microsoft.Identity.Web.Certificate/4.18.0": {
         "dependencies": {
           "Azure.Identity": "1.17.2",
           "Azure.Security.KeyVault.Certificates": "4.6.0",
           "Azure.Security.KeyVault.Secrets": "4.6.0",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "Microsoft.Identity.Abstractions": "12.7.0",
-          "Microsoft.Identity.Web.Certificateless": "4.16.1",
-          "Microsoft.Identity.Web.Diagnostics": "4.16.1"
+          "Microsoft.Identity.Web.Certificateless": "4.18.0",
+          "Microsoft.Identity.Web.Diagnostics": "4.18.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.Certificate.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.Certificate.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.Certificateless/4.16.1": {
+      "Microsoft.Identity.Web.Certificateless/4.18.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "Microsoft.Identity.Client": "4.90.1",
-          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.25.0",
           "Microsoft.IdentityModel.LoggingExtensions": "8.23.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.Certificateless.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.Certificateless.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.Diagnostics/4.16.1": {
+      "Microsoft.Identity.Web.Diagnostics/4.18.0": {
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.Diagnostics.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.Diagnostics.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.GraphServiceClient/4.16.1": {
+      "Microsoft.Identity.Web.GraphServiceClient/4.18.0": {
         "dependencies": {
-          "Microsoft.Graph": "6.8.0",
-          "Microsoft.Identity.Web.TokenAcquisition": "4.16.1",
+          "Microsoft.Graph": "6.12.0",
+          "Microsoft.Identity.Web.TokenAcquisition": "4.18.0",
           "Microsoft.Kiota.Abstractions": "2.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.GraphServiceClient.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.GraphServiceClient.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.TokenAcquisition/4.16.1": {
+      "Microsoft.Identity.Web.TokenAcquisition/4.18.0": {
         "dependencies": {
           "Microsoft.AspNetCore.Authentication.JwtBearer": "8.0.0",
           "Microsoft.AspNetCore.Authentication.OpenIdConnect": "8.0.0",
           "Microsoft.Identity.Abstractions": "12.7.0",
-          "Microsoft.Identity.Web.Certificate": "4.16.1",
-          "Microsoft.Identity.Web.Certificateless": "4.16.1",
-          "Microsoft.Identity.Web.TokenCache": "4.16.1",
-          "Microsoft.IdentityModel.Logging": "8.23.0",
+          "Microsoft.Identity.Web.Certificate": "4.18.0",
+          "Microsoft.Identity.Web.Certificateless": "4.18.0",
+          "Microsoft.Identity.Web.TokenCache": "4.18.0",
+          "Microsoft.IdentityModel.Logging": "8.25.0",
           "Microsoft.IdentityModel.LoggingExtensions": "8.23.0",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
-          "System.IdentityModel.Tokens.Jwt": "8.23.0"
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0",
+          "System.IdentityModel.Tokens.Jwt": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.TokenAcquisition.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.TokenAcquisition.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.TokenCache/4.16.1": {
+      "Microsoft.Identity.Web.TokenCache/4.18.0": {
         "dependencies": {
           "Microsoft.AspNetCore.DataProtection": "8.0.1",
-          "Microsoft.Extensions.Caching.Memory": "8.0.1",
+          "Microsoft.Extensions.Caching.Memory": "10.0.15",
           "Microsoft.Identity.Client": "4.90.1",
-          "Microsoft.Identity.Web.Diagnostics": "4.16.1",
-          "System.Formats.Asn1": "10.0.2",
-          "System.Security.Cryptography.Pkcs": "8.0.1",
-          "System.Security.Cryptography.Xml": "8.0.4"
+          "Microsoft.Identity.Web.Diagnostics": "4.18.0",
+          "System.Formats.Asn1": "10.0.15",
+          "System.Security.Cryptography.Pkcs": "10.0.15",
+          "System.Security.Cryptography.Xml": "8.0.5"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.TokenCache.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.TokenCache.dll"
           }
         }
       },
-      "Microsoft.Identity.Web.UI/4.16.1": {
+      "Microsoft.Identity.Web.UI/4.18.0": {
         "dependencies": {
-          "Microsoft.Identity.Web": "4.16.1"
+          "Microsoft.Identity.Web": "4.18.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Identity.Web.UI.dll": {
-            "assemblyVersion": "4.16.1.0",
-            "fileVersion": "4.16.1.0"
+            "assemblyVersion": "4.18.0.0",
+            "fileVersion": "4.18.0.0",
+            "localPath": "Microsoft.Identity.Web.UI.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.Abstractions/8.23.0": {
+      "Microsoft.IdentityModel.Abstractions/8.25.0": {
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Abstractions.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.Abstractions.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.JsonWebTokens/8.23.0": {
+      "Microsoft.IdentityModel.JsonWebTokens/8.25.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "8.23.0"
+          "Microsoft.IdentityModel.Tokens": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.JsonWebTokens.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.Logging/8.23.0": {
+      "Microsoft.IdentityModel.Logging/8.25.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Abstractions": "8.23.0"
+          "Microsoft.IdentityModel.Abstractions": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.Logging.dll"
           }
         }
       },
       "Microsoft.IdentityModel.LoggingExtensions/8.23.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
-          "Microsoft.IdentityModel.Abstractions": "8.23.0"
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.IdentityModel.Abstractions": "8.25.0"
         },
         "runtime": {
           "lib/netstandard2.0/Microsoft.IdentityModel.LoggingExtensions.dll": {
             "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "fileVersion": "8.23.0.26257",
+            "localPath": "Microsoft.IdentityModel.LoggingExtensions.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.Protocols/8.23.0": {
+      "Microsoft.IdentityModel.Protocols/8.25.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "8.23.0"
+          "Microsoft.IdentityModel.Tokens": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.Protocols.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0": {
+      "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.25.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols": "8.23.0",
-          "System.IdentityModel.Tokens.Jwt": "8.23.0"
+          "Microsoft.IdentityModel.Protocols": "8.25.0",
+          "System.IdentityModel.Tokens.Jwt": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
           }
         }
       },
-      "Microsoft.IdentityModel.Tokens/8.23.0": {
+      "Microsoft.IdentityModel.Tokens/8.25.0": {
         "dependencies": {
-          "Microsoft.Bcl.Cryptography": "10.0.2",
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
-          "Microsoft.IdentityModel.Logging": "8.23.0"
+          "Microsoft.Bcl.Cryptography": "10.0.15",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
+          "Microsoft.IdentityModel.Logging": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "Microsoft.IdentityModel.Tokens.dll"
           }
         }
       },
       "Microsoft.IdentityModel.Validators/8.23.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Protocols": "8.23.0",
-          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.23.0",
-          "Microsoft.IdentityModel.Tokens": "8.23.0",
-          "System.IdentityModel.Tokens.Jwt": "8.23.0"
+          "Microsoft.IdentityModel.Protocols": "8.25.0",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.25.0",
+          "Microsoft.IdentityModel.Tokens": "8.25.0",
+          "System.IdentityModel.Tokens.Jwt": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Validators.dll": {
             "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "fileVersion": "8.23.0.26257",
+            "localPath": "Microsoft.IdentityModel.Validators.dll"
           }
         }
       },
@@ -570,7 +676,8 @@
         "runtime": {
           "lib/net6.0/Microsoft.IO.RecyclableMemoryStream.dll": {
             "assemblyVersion": "3.0.1.0",
-            "fileVersion": "3.0.1.0"
+            "fileVersion": "3.0.1.0",
+            "localPath": "Microsoft.IO.RecyclableMemoryStream.dll"
           }
         }
       },
@@ -581,7 +688,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Abstractions.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Abstractions.dll"
           }
         }
       },
@@ -593,19 +701,21 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Authentication.Azure.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Authentication.Azure.dll"
           }
         }
       },
       "Microsoft.Kiota.Http.HttpClientLibrary/2.0.0": {
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.15",
           "Microsoft.Kiota.Abstractions": "2.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Http.HttpClientLibrary.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Http.HttpClientLibrary.dll"
           }
         }
       },
@@ -617,7 +727,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Serialization.Form.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Serialization.Form.dll"
           }
         }
       },
@@ -629,7 +740,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Serialization.Json.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Serialization.Json.dll"
           }
         }
       },
@@ -641,7 +753,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Serialization.Multipart.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Serialization.Multipart.dll"
           }
         }
       },
@@ -653,7 +766,8 @@
         "runtime": {
           "lib/net8.0/Microsoft.Kiota.Serialization.Text.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "fileVersion": "2.0.0.0",
+            "localPath": "Microsoft.Kiota.Serialization.Text.dll"
           }
         }
       },
@@ -661,7 +775,8 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.SqlServer.Server.dll": {
             "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "fileVersion": "1.0.0.0",
+            "localPath": "Microsoft.SqlServer.Server.dll"
           }
         }
       },
@@ -669,67 +784,108 @@
         "runtime": {
           "lib/net5.0/Std.UriTemplate.dll": {
             "assemblyVersion": "2.0.8.0",
-            "fileVersion": "2.0.8.0"
+            "fileVersion": "2.0.8.0",
+            "localPath": "Std.UriTemplate.dll"
           }
         }
       },
       "System.ClientModel/1.8.0": {
         "dependencies": {
-          "Microsoft.Extensions.Logging.Abstractions": "8.0.3",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.15",
           "System.Memory.Data": "8.0.1"
         },
         "runtime": {
           "lib/net8.0/System.ClientModel.dll": {
             "assemblyVersion": "1.8.0.0",
-            "fileVersion": "1.800.25.55302"
+            "fileVersion": "1.800.25.55302",
+            "localPath": "System.ClientModel.dll"
           }
         }
       },
-      "System.Configuration.ConfigurationManager/8.0.1": {
+      "System.Configuration.ConfigurationManager/10.0.15": {
         "dependencies": {
-          "System.Diagnostics.EventLog": "8.0.1",
-          "System.Security.Cryptography.ProtectedData": "8.0.0"
+          "System.Diagnostics.EventLog": "10.0.15",
+          "System.Security.Cryptography.ProtectedData": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/System.Configuration.ConfigurationManager.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Configuration.ConfigurationManager.dll"
           }
         }
       },
-      "System.Diagnostics.EventLog/8.0.1": {
+      "System.Diagnostics.DiagnosticSource/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.Diagnostics.DiagnosticSource.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Diagnostics.DiagnosticSource.dll"
+          }
+        }
+      },
+      "System.Diagnostics.EventLog/10.0.15": {
         "runtime": {
           "lib/net8.0/System.Diagnostics.EventLog.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Diagnostics.EventLog.dll"
           }
         },
         "runtimeTargets": {
+          "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.Messages.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "0.0.0.0",
+            "localPath": "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.Messages.dll"
+          },
           "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll": {
             "rid": "win",
             "assetType": "runtime",
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "runtimes/win/lib/net8.0/System.Diagnostics.EventLog.dll"
           }
         }
       },
-      "System.Formats.Asn1/10.0.2": {
+      "System.Formats.Asn1/10.0.15": {
         "runtime": {
           "lib/net8.0/System.Formats.Asn1.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.225.61305"
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Formats.Asn1.dll"
           }
         }
       },
-      "System.IdentityModel.Tokens.Jwt/8.23.0": {
+      "System.IdentityModel.Tokens.Jwt/8.25.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
-          "Microsoft.IdentityModel.Tokens": "8.23.0"
+          "Microsoft.IdentityModel.JsonWebTokens": "8.25.0",
+          "Microsoft.IdentityModel.Tokens": "8.25.0"
         },
         "runtime": {
           "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
-            "assemblyVersion": "8.23.0.0",
-            "fileVersion": "8.23.0.26257"
+            "assemblyVersion": "8.25.0.0",
+            "fileVersion": "8.25.0.26320",
+            "localPath": "System.IdentityModel.Tokens.Jwt.dll"
+          }
+        }
+      },
+      "System.IO.Packaging/8.0.1": {
+        "runtime": {
+          "lib/net8.0/System.IO.Packaging.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "System.IO.Packaging.dll"
+          }
+        }
+      },
+      "System.IO.Pipelines/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.IO.Pipelines.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.IO.Pipelines.dll"
           }
         }
       },
@@ -737,42 +893,100 @@
         "runtime": {
           "lib/net8.0/System.Memory.Data.dll": {
             "assemblyVersion": "8.0.0.1",
-            "fileVersion": "8.0.1024.46610"
+            "fileVersion": "8.0.1024.46610",
+            "localPath": "System.Memory.Data.dll"
           }
         }
       },
-      "System.Security.Cryptography.Pkcs/8.0.1": {
+      "System.Security.Cryptography.Pkcs/10.0.15": {
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "10.0.15",
+          "System.Formats.Asn1": "10.0.15"
+        },
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.Pkcs.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Security.Cryptography.Pkcs.dll"
           }
         },
         "runtimeTargets": {
           "runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll": {
             "rid": "win",
             "assetType": "runtime",
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.1024.46610"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll"
           }
         }
       },
-      "System.Security.Cryptography.ProtectedData/8.0.0": {
+      "System.Security.Cryptography.ProtectedData/10.0.15": {
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.ProtectedData.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103"
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Security.Cryptography.ProtectedData.dll"
           }
         }
       },
-      "System.Security.Cryptography.Xml/8.0.4": {
+      "System.Security.Cryptography.Xml/8.0.5": {
         "dependencies": {
-          "System.Security.Cryptography.Pkcs": "8.0.1"
+          "System.Security.Cryptography.Pkcs": "10.0.15"
         },
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.Xml.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.2926.32403"
+            "fileVersion": "8.0.3226.50405",
+            "localPath": "System.Security.Cryptography.Xml.dll"
+          }
+        }
+      },
+      "System.Text.Encodings.Web/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.Text.Encodings.Web.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Text.Encodings.Web.dll"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll": {
+            "rid": "browser",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll"
+          }
+        }
+      },
+      "System.Text.Json/10.0.15": {
+        "dependencies": {
+          "System.IO.Pipelines": "10.0.15",
+          "System.Text.Encodings.Web": "10.0.15"
+        },
+        "runtime": {
+          "lib/net8.0/System.Text.Json.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Text.Json.dll"
+          }
+        }
+      },
+      "System.Threading.Channels/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.Threading.Channels.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Threading.Channels.dll"
+          }
+        }
+      },
+      "System.Threading.RateLimiting/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.Threading.RateLimiting.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Threading.RateLimiting.dll"
           }
         }
       }
@@ -811,6 +1025,20 @@
       "sha512": "sha512-vwPceoznuT6glvirZcXlaCQrh1uzTSxpZUi2hRFNumHiS3hVyqIXI5fgWiLtlBzwqPJMTr0flUoSvGKjXXQlfg==",
       "path": "azure.security.keyvault.secrets/4.6.0",
       "hashPath": "azure.security.keyvault.secrets.4.6.0.nupkg.sha512"
+    },
+    "DocumentFormat.OpenXml/3.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zxdOf5VVCe/uNklbRhj8dVBzQGj3DoqkUuqOp9cAZVuN8mNYDjof1lvSQA2OQNr8Ptc9d7pbA7Azq/ReaI3FpA==",
+      "path": "documentformat.openxml/3.5.1",
+      "hashPath": "documentformat.openxml.3.5.1.nupkg.sha512"
+    },
+    "DocumentFormat.OpenXml.Framework/3.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-U5txtc3ORno73xQx9Lf2gWzfaSZnZwKHfLkTAslhlew9lxe5XbUiCt0dY1fHeAf8yRqszUAe5i/+xLC9R/Xfsw==",
+      "path": "documentformat.openxml.framework/3.5.1",
+      "hashPath": "documentformat.openxml.framework.3.5.1.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Authentication.JwtBearer/8.0.0": {
       "type": "package",
@@ -854,75 +1082,96 @@
       "path": "microsoft.bcl.asyncinterfaces/8.0.0",
       "hashPath": "microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Bcl.Cryptography/10.0.2": {
+    "Microsoft.Bcl.Cryptography/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw==",
-      "path": "microsoft.bcl.cryptography/10.0.2",
-      "hashPath": "microsoft.bcl.cryptography.10.0.2.nupkg.sha512"
+      "sha512": "sha512-hJw6ERV3MBPjI/nhGPAUQMLBhc0xu2UPxcUuKPgrhsGiV0uKEcZknXICvo14PL+v37U9SdZFCUYo19qbkvLg3A==",
+      "path": "microsoft.bcl.cryptography/10.0.15",
+      "hashPath": "microsoft.bcl.cryptography.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Data.SqlClient/7.1.1": {
+    "Microsoft.Bcl.TimeProvider/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Moz4+bba/OdEM9I4jXWggduJ4sqoNcgVAQyXG/dNnGGvnS/YDr2fTjP83fg5YX3drgRki6fRAhR94P8dAZgZtQ==",
-      "path": "microsoft.data.sqlclient/7.1.1",
-      "hashPath": "microsoft.data.sqlclient.7.1.1.nupkg.sha512"
+      "sha512": "sha512-6G/10PlzxyrcN8b7KnijEHtacjAfFiJ7KFJLSiA9FIFUme+6Sy5rea2ZvftYEpDUNEYswJ5fFmy/Kxqvq86vVA==",
+      "path": "microsoft.bcl.timeprovider/10.0.15",
+      "hashPath": "microsoft.bcl.timeprovider.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Data.SqlClient.Extensions.Abstractions/7.1.1": {
+    "Microsoft.Data.SqlClient/8.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-qP/zUOCJwfKqWNC9o+TWqltfNbLnZi1APNpJZgj0yeEJhoI+h+eoQLX+331yZHNOlDxdafZLP5arW/yrS1jAAw==",
-      "path": "microsoft.data.sqlclient.extensions.abstractions/7.1.1",
-      "hashPath": "microsoft.data.sqlclient.extensions.abstractions.7.1.1.nupkg.sha512"
+      "sha512": "sha512-vsUutdiXip2B7d5f6x+WeqNYjMqxDO8nLoJPMAwH8Wr1Yxqi84EtuM+zQP54Lj7ohqk2TKbKmHMjZ1zk9OPmPg==",
+      "path": "microsoft.data.sqlclient/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Data.SqlClient.Internal.Logging/7.1.1": {
+    "Microsoft.Data.SqlClient.Extensions.Abstractions/8.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-bVqbATLnHQngue7U9K7GRnzvfdDa7IyiBU2vijfU2vBMBSZrAnQp/wXqNSfaVonckSaMXUk07wfujTqy9IVMdw==",
-      "path": "microsoft.data.sqlclient.internal.logging/7.1.1",
-      "hashPath": "microsoft.data.sqlclient.internal.logging.7.1.1.nupkg.sha512"
+      "sha512": "sha512-c6E9UrGlGM//yaKIGxAozf+5vSvSCttxLKFk5ZagkAF0UyJTyInyBUwCpEgz4e2VGGLzsOBDY4bCUuHrVyUMoQ==",
+      "path": "microsoft.data.sqlclient.extensions.abstractions/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.extensions.abstractions.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Data.SqlClient.SNI.runtime/7.1.0": {
+    "Microsoft.Data.SqlClient.Internal.Logging/8.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-rWunOb6Dby0lcI82PohARcRbF+4x4wNKxnKRSHXhuwZMu8/cCS68DCfhceq4bv1gUEfoL5dWXHYnfxVvLQUN+Q==",
-      "path": "microsoft.data.sqlclient.sni.runtime/7.1.0",
-      "hashPath": "microsoft.data.sqlclient.sni.runtime.7.1.0.nupkg.sha512"
+      "sha512": "sha512-zaInxU/AozYWza/uw9aIlWyCug38eqFIjA5nvSuYKgyslFFoqSmM1YbJ898YMypa8pWioPyr559LVuwYBIqLPg==",
+      "path": "microsoft.data.sqlclient.internal.logging/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.internal.logging.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.Caching.Memory/8.0.1": {
+    "Microsoft.Data.SqlClient.SNI.runtime/8.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-HFDnhYLccngrzyGgHkjEDU5FMLn4MpOsr5ElgsBMC4yx6lJh4jeWO7fHS8+TXPq+dgxCmUa/Trl8svObmwW4QA==",
-      "path": "microsoft.extensions.caching.memory/8.0.1",
-      "hashPath": "microsoft.extensions.caching.memory.8.0.1.nupkg.sha512"
+      "sha512": "sha512-GIQahNAtlJB47El7zclYbCK0dIluwhvpK6qS+MDzF5m3Ed/i6WO/XEuKOa3C0beZgSB9XQdZd+99lM/N9m9Z/Q==",
+      "path": "microsoft.data.sqlclient.sni.runtime/8.0.0",
+      "hashPath": "microsoft.data.sqlclient.sni.runtime.8.0.0.nupkg.sha512"
     },
-    "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+    "Microsoft.Extensions.Caching.Abstractions/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-3iE7UF7MQkCv1cxzCahz+Y/guQbTqieyxyaWKhrRO91itI9cOKO76OHeQDahqG4MmW5umr3CcCvGmK92lWNlbg==",
-      "path": "microsoft.extensions.dependencyinjection.abstractions/8.0.2",
-      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512"
+      "sha512": "sha512-hzquYYxIDAOh5DZjqfWhm9jUILFguywE8KCBg+Sp4WYY1wND67qWllGXY5h2DrKneSGlqdFa0njngVT6sT+Brg==",
+      "path": "microsoft.extensions.caching.abstractions/10.0.15",
+      "hashPath": "microsoft.extensions.caching.abstractions.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Extensions.Logging.Abstractions/8.0.3": {
+    "Microsoft.Extensions.Caching.Memory/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-dL0QGToTxggRLMYY4ZYX5AMwBb+byQBd/5dMiZE07Nv73o6I5Are3C7eQTh7K2+A4ct0PVISSr7TZANbiNb2yQ==",
-      "path": "microsoft.extensions.logging.abstractions/8.0.3",
-      "hashPath": "microsoft.extensions.logging.abstractions.8.0.3.nupkg.sha512"
+      "sha512": "sha512-uTfEHyTAxSqly3dCfqG5jVh5LZBU3pdipc5I1XLjPB7tjPV6ZejQjdiARt40X6B2yvf/4/v7hNT5D/veuf6zRA==",
+      "path": "microsoft.extensions.caching.memory/10.0.15",
+      "hashPath": "microsoft.extensions.caching.memory.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Extensions.Options/8.0.2": {
+    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-dWGKvhFybsaZpGmzkGCbNNwBD1rVlWzrZKANLW/CcbFJpCEceMCGzT7zZwHOGBCbwM0SzBuceMj5HN1LKV1QqA==",
-      "path": "microsoft.extensions.options/8.0.2",
-      "hashPath": "microsoft.extensions.options.8.0.2.nupkg.sha512"
+      "sha512": "sha512-KczR2nV7ooeimtZxAawPht/FJUHnX+uoWy7y4pba+iaRQBwUM2NwtiqZg+/FpZDHUf2RkkzveGkhMTWDNzmDUA==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.15",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512"
     },
-    "Microsoft.Graph/6.8.0": {
+    "Microsoft.Extensions.Logging.Abstractions/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-CBU0bRVkiYy8TLiGmGbIUTENCfPnXF+59FCZKCOATS+uN4RmoH350/2chiZheaWUWk22v7rOoWZaJWW4Qtbn7Q==",
-      "path": "microsoft.graph/6.8.0",
-      "hashPath": "microsoft.graph.6.8.0.nupkg.sha512"
+      "sha512": "sha512-s5xzXGWqqlmmThMnQ1rnmL7QLwbluB2JqX9NaK8C9HPuHzN7kfmiddTRbwts5rQssATkh2B18RrofjeUD8g14A==",
+      "path": "microsoft.extensions.logging.abstractions/10.0.15",
+      "hashPath": "microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Options/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-vF3ghTChyyX3BDqRFUurk+fn8vZySFmWHm4vIeeOQbBrjnPqWrr5ceyCb1jrGpMasYdcK9IuJskLVQZWBfNxCg==",
+      "path": "microsoft.extensions.options/10.0.15",
+      "hashPath": "microsoft.extensions.options.10.0.15.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Primitives/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NjzLiZ1/bYx8VwLqHxNnCfDTQQbCY7P1dwT7JM5FiANiaSfI6UKHi0/sla+jyRbOIbPAMJkhWQ/9pH3tMf+IrQ==",
+      "path": "microsoft.extensions.primitives/10.0.15",
+      "hashPath": "microsoft.extensions.primitives.10.0.15.nupkg.sha512"
+    },
+    "Microsoft.Graph/6.12.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zyUHvEGB+igX8V2iyPg2UGbQ1ZMOAm/R5lmzC3PKUftDbJdvoPgmX0NxolN9eRQs/5isTR/kSPvitkzbfN2uhw==",
+      "path": "microsoft.graph/6.12.0",
+      "hashPath": "microsoft.graph.6.12.0.nupkg.sha512"
     },
     "Microsoft.Graph.Core/4.0.1": {
       "type": "package",
@@ -952,82 +1201,82 @@
       "path": "microsoft.identity.client.extensions.msal/4.83.1",
       "hashPath": "microsoft.identity.client.extensions.msal.4.83.1.nupkg.sha512"
     },
-    "Microsoft.Identity.Web/4.16.1": {
+    "Microsoft.Identity.Web/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-vMmbQ+UPSvZvGfkAlDlNmY1VYgnwSI6b/vN63hZDnfhQHrKB0bknA7nhhxqTX+ryus9ujEeEPch3siHZpsG6Ug==",
-      "path": "microsoft.identity.web/4.16.1",
-      "hashPath": "microsoft.identity.web.4.16.1.nupkg.sha512"
+      "sha512": "sha512-/xgnKrmyYzpxVvAb2zad0ko5IAe5juQVsz059kXIORx72/pXJKA60Eh5vVzNVdjXfYC9chWUpeGqThZm4loydQ==",
+      "path": "microsoft.identity.web/4.18.0",
+      "hashPath": "microsoft.identity.web.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.Certificate/4.16.1": {
+    "Microsoft.Identity.Web.Certificate/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-//UZZYJDTMsTVxKNahTL90xx7FByp/9E0JR0H0PahtxiPrjyRYqREYERmzz3WNs3jCDwboZ5By7RUS6gY+uycw==",
-      "path": "microsoft.identity.web.certificate/4.16.1",
-      "hashPath": "microsoft.identity.web.certificate.4.16.1.nupkg.sha512"
+      "sha512": "sha512-F2DkiFq7PMV5Dj2MYe5CkDzBeDNkPC9iBE0dT+cVVn2mqXHvB+q816aMmpr3ovLBhySzJ5iyYS9YQwIC/8juog==",
+      "path": "microsoft.identity.web.certificate/4.18.0",
+      "hashPath": "microsoft.identity.web.certificate.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.Certificateless/4.16.1": {
+    "Microsoft.Identity.Web.Certificateless/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-Ei9deLY4X7LmesMucMgEcp6INhj4U/Ug+fhqVXwLxtd0YBHWEF63IY8olq/7Q0Fwg7zu8liZzrv1Vo94zFnFQw==",
-      "path": "microsoft.identity.web.certificateless/4.16.1",
-      "hashPath": "microsoft.identity.web.certificateless.4.16.1.nupkg.sha512"
+      "sha512": "sha512-rACjyFRumb7u21F4IiwqzgNOIpHs9AYFQFxIZXG3yKWopy3s+3XFWdzGIVPqqoUgiDeB6nUgqKs+wwsUyGPexw==",
+      "path": "microsoft.identity.web.certificateless/4.18.0",
+      "hashPath": "microsoft.identity.web.certificateless.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.Diagnostics/4.16.1": {
+    "Microsoft.Identity.Web.Diagnostics/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-uaQfTtXkVWfFouM4Mbb4LiA3jYiE6l7qIOi+Uws23J4jKATIsDOIeKex8gDU5U3/Yh9VBcYMuQT3SBg7GH05Bg==",
-      "path": "microsoft.identity.web.diagnostics/4.16.1",
-      "hashPath": "microsoft.identity.web.diagnostics.4.16.1.nupkg.sha512"
+      "sha512": "sha512-oWBApZzCLyFpSy0GMZGqOrPX0Ayl/z4GYfIAhWqJphXRlpX2N7MdtpkBcpaZ7aHrrkYZOsafF05QLPSNa/5qWw==",
+      "path": "microsoft.identity.web.diagnostics/4.18.0",
+      "hashPath": "microsoft.identity.web.diagnostics.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.GraphServiceClient/4.16.1": {
+    "Microsoft.Identity.Web.GraphServiceClient/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ZVKcsaSSFQwm0d5qDjS+0CkO06f/PB3maY+GDpHrWgyLMskmSmymQGdGfxefD7/5YOpNefZNpWpvjjYAkkO5ag==",
-      "path": "microsoft.identity.web.graphserviceclient/4.16.1",
-      "hashPath": "microsoft.identity.web.graphserviceclient.4.16.1.nupkg.sha512"
+      "sha512": "sha512-ErB7D6EDHFFPR9pGl28D6T6I4X1x58uR7F7oDBGq2CCXv7GhthMW/5Z8uk33nKUSXBgK2GF9+f68V4dXK/ZAyQ==",
+      "path": "microsoft.identity.web.graphserviceclient/4.18.0",
+      "hashPath": "microsoft.identity.web.graphserviceclient.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.TokenAcquisition/4.16.1": {
+    "Microsoft.Identity.Web.TokenAcquisition/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-kaPJdPiojo4Bko+UE8G7gItGUvceTGA33MJ/okYz9NbRdqemVRUKlwmuo2C6wM3FgoQBGyFrFY6ps0MSLGbH9Q==",
-      "path": "microsoft.identity.web.tokenacquisition/4.16.1",
-      "hashPath": "microsoft.identity.web.tokenacquisition.4.16.1.nupkg.sha512"
+      "sha512": "sha512-zrVPyNtuioDevBfgPOEQFSZtGAWwxQQbQ3RMjTcjPhg4ZH4FR3zuvzTFIN7H5OcZTTQqB8FkTHK0dMqWUZPS7g==",
+      "path": "microsoft.identity.web.tokenacquisition/4.18.0",
+      "hashPath": "microsoft.identity.web.tokenacquisition.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.TokenCache/4.16.1": {
+    "Microsoft.Identity.Web.TokenCache/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-NDEDWmz05iDq1Onyrw8T9DDwWziE9Jx7vDU0gahLWjgboaxB8iswsOSMppfHd0o7/UUN7Phr5th9Y+munOTgzg==",
-      "path": "microsoft.identity.web.tokencache/4.16.1",
-      "hashPath": "microsoft.identity.web.tokencache.4.16.1.nupkg.sha512"
+      "sha512": "sha512-SBqn0/IiUBU0FbDTy5jieuUPiAvC/6iSlyyOsubkh4YLYReBakU4lL1fsj3aETu5hywBUVH9bmWvdTCuphJwkw==",
+      "path": "microsoft.identity.web.tokencache/4.18.0",
+      "hashPath": "microsoft.identity.web.tokencache.4.18.0.nupkg.sha512"
     },
-    "Microsoft.Identity.Web.UI/4.16.1": {
+    "Microsoft.Identity.Web.UI/4.18.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-GgXx8Y2lNnaP+w/2BfQ5oNRaZ3bkFWWGq/Z573CxLX9pGD5sY2nbNIx7lYywqxIYa5JyoNHARAiy2aRA5Llb9A==",
-      "path": "microsoft.identity.web.ui/4.16.1",
-      "hashPath": "microsoft.identity.web.ui.4.16.1.nupkg.sha512"
+      "sha512": "sha512-2/+SNKG5hGHCnxRBqt7QAfXvwUOko9eaWgH7t0NtW6DhQY+u5JcwoRI9fZB1URG+QNa2ds9z2YoDUw7o5ejZqg==",
+      "path": "microsoft.identity.web.ui/4.18.0",
+      "hashPath": "microsoft.identity.web.ui.4.18.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.Abstractions/8.23.0": {
+    "Microsoft.IdentityModel.Abstractions/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-JjiBkKj12OKvuWr+kB5sQwb7fmWW5bi03Mq/rd2Fu/7YwZ1RWQO9KhI9lBxki4o1VvY0wzqny8c7nwx1uuZzVg==",
-      "path": "microsoft.identitymodel.abstractions/8.23.0",
-      "hashPath": "microsoft.identitymodel.abstractions.8.23.0.nupkg.sha512"
+      "sha512": "sha512-Su5wiPvKLl+KdDKA1X7+Wz7LvFGA+h2c9xoJ1MmeHZ7VET81gn1eTSfgHDYz2FuAMJAAmd03/Nr+Xo//x9oWYw==",
+      "path": "microsoft.identitymodel.abstractions/8.25.0",
+      "hashPath": "microsoft.identitymodel.abstractions.8.25.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.JsonWebTokens/8.23.0": {
+    "Microsoft.IdentityModel.JsonWebTokens/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-ePEm+mv5iswzckE3mygh52uFUeQpVlHa1B10nS4jpEyNV5tL1mLgRS9U5sMaRlhsPRsZ1DJP0+FhxSrOIfMGIg==",
-      "path": "microsoft.identitymodel.jsonwebtokens/8.23.0",
-      "hashPath": "microsoft.identitymodel.jsonwebtokens.8.23.0.nupkg.sha512"
+      "sha512": "sha512-++8ZR14h98rpr1RLQ2tInp5WQ3l5jYr8FKm2qsl9V4Mjmgsd0oqazo42gWZg280xaXdTkMGBfHNWND14fp/yjg==",
+      "path": "microsoft.identitymodel.jsonwebtokens/8.25.0",
+      "hashPath": "microsoft.identitymodel.jsonwebtokens.8.25.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.Logging/8.23.0": {
+    "Microsoft.IdentityModel.Logging/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-wSXXOoV4b4hhRcC492jyNBZkO0LWrcWtWP5Cl5ujrON3vTMlufXDT39gTZfBhFAZCV2XJtNU6DLHMDR6E9YpUg==",
-      "path": "microsoft.identitymodel.logging/8.23.0",
-      "hashPath": "microsoft.identitymodel.logging.8.23.0.nupkg.sha512"
+      "sha512": "sha512-0mvUTes3Ep4GJJV1lEd/IMn8Ymd55YHI4F6KtF9dOYEDVuj8csCoF2PioiiiX8Ng6PFcL9iH1hXBE1C9zVaLhA==",
+      "path": "microsoft.identitymodel.logging/8.25.0",
+      "hashPath": "microsoft.identitymodel.logging.8.25.0.nupkg.sha512"
     },
     "Microsoft.IdentityModel.LoggingExtensions/8.23.0": {
       "type": "package",
@@ -1036,26 +1285,26 @@
       "path": "microsoft.identitymodel.loggingextensions/8.23.0",
       "hashPath": "microsoft.identitymodel.loggingextensions.8.23.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.Protocols/8.23.0": {
+    "Microsoft.IdentityModel.Protocols/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-wQxyMdH/9Q25/kF7B56YgyqEaUBXJEQ5IY0TEKNH3oAPewNxVOl0ENuaKu0sazR0kw4owQDDSF+AvWcEFEvo2g==",
-      "path": "microsoft.identitymodel.protocols/8.23.0",
-      "hashPath": "microsoft.identitymodel.protocols.8.23.0.nupkg.sha512"
+      "sha512": "sha512-Wv3hn0tIXGr4iEIeWGuF1IimeYNt9dxuK+1Sx5T+EnlcxpR5hoti/yT26X3HdC0dREKgA1sfJiJiHyv/ir2fiQ==",
+      "path": "microsoft.identitymodel.protocols/8.25.0",
+      "hashPath": "microsoft.identitymodel.protocols.8.25.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.23.0": {
+    "Microsoft.IdentityModel.Protocols.OpenIdConnect/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-QvvFeTznlWHZ7w3aE4cJ+Ln2BnKzKleVG+H7ywiNcQtGUWmo2XS3LJDizpTyv9N0b8FDWYOnvWAxNynaJapwMQ==",
-      "path": "microsoft.identitymodel.protocols.openidconnect/8.23.0",
-      "hashPath": "microsoft.identitymodel.protocols.openidconnect.8.23.0.nupkg.sha512"
+      "sha512": "sha512-ffPXk/tjOS4DdoDO2f5gaOT5JUgEGz5nEnjPcrh4kuadCAQy8/LSCkihIBPwPHH98Uu148SCBB5YnmFlfOdXrQ==",
+      "path": "microsoft.identitymodel.protocols.openidconnect/8.25.0",
+      "hashPath": "microsoft.identitymodel.protocols.openidconnect.8.25.0.nupkg.sha512"
     },
-    "Microsoft.IdentityModel.Tokens/8.23.0": {
+    "Microsoft.IdentityModel.Tokens/8.25.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-PUowLq8gqICt+oepHWmKBOJmnVmWoQ5dOVn2CgwFMBZZOAEMHgCQLWs8ONYdsjAyjhDHaFy+AAx0OMG/oV06Zw==",
-      "path": "microsoft.identitymodel.tokens/8.23.0",
-      "hashPath": "microsoft.identitymodel.tokens.8.23.0.nupkg.sha512"
+      "sha512": "sha512-mW6KmgkJlnD6TpHeRzaevgHdpCMsHAqA3/u6E7f/LBMvuzwDzxfvVpp/M0UOZxcF0ozL/6ZuzeMvngqCi9Bdxg==",
+      "path": "microsoft.identitymodel.tokens/8.25.0",
+      "hashPath": "microsoft.identitymodel.tokens.8.25.0.nupkg.sha512"
     },
     "Microsoft.IdentityModel.Validators/8.23.0": {
       "type": "package",
@@ -1141,33 +1390,54 @@
       "path": "system.clientmodel/1.8.0",
       "hashPath": "system.clientmodel.1.8.0.nupkg.sha512"
     },
-    "System.Configuration.ConfigurationManager/8.0.1": {
+    "System.Configuration.ConfigurationManager/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-gPYFPDyohW2gXNhdQRSjtmeS6FymL2crg4Sral1wtvEJ7DUqFCDWDVbbLobASbzxfic8U1hQEdC7hmg9LHncMw==",
-      "path": "system.configuration.configurationmanager/8.0.1",
-      "hashPath": "system.configuration.configurationmanager.8.0.1.nupkg.sha512"
+      "sha512": "sha512-AIJMj3a6xpgisz8lkBetOJB0gwVcX5EbKi282IkBnDISubkPnY3BIUxztARim3+mwTMF84+/z81cBAvXdy1l6A==",
+      "path": "system.configuration.configurationmanager/10.0.15",
+      "hashPath": "system.configuration.configurationmanager.10.0.15.nupkg.sha512"
     },
-    "System.Diagnostics.EventLog/8.0.1": {
+    "System.Diagnostics.DiagnosticSource/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-n1ZP7NM2Gkn/MgD8+eOT5MulMj6wfeQMNS2Pizvq5GHCZfjlFMXV2irQlQmJhwA2VABC57M0auudO89Iu2uRLg==",
-      "path": "system.diagnostics.eventlog/8.0.1",
-      "hashPath": "system.diagnostics.eventlog.8.0.1.nupkg.sha512"
+      "sha512": "sha512-FiaK64a1hYTWYZTxr98yieZxO6aBujVr2SGuYQURv0AKzz0bsIENYTm8On/s70Llp+JXzgtW8jg6kf59zDZwuw==",
+      "path": "system.diagnostics.diagnosticsource/10.0.15",
+      "hashPath": "system.diagnostics.diagnosticsource.10.0.15.nupkg.sha512"
     },
-    "System.Formats.Asn1/10.0.2": {
+    "System.Diagnostics.EventLog/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-9Hee6iQ74pDgdRNIL6lO8Vlx2onVWd5aDnqwk4Pvo0h5FklBd7QwcQDKgxeLuhiy0o3ibzUVO0KFQe0/hPXU+Q==",
-      "path": "system.formats.asn1/10.0.2",
-      "hashPath": "system.formats.asn1.10.0.2.nupkg.sha512"
+      "sha512": "sha512-d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw==",
+      "path": "system.diagnostics.eventlog/10.0.15",
+      "hashPath": "system.diagnostics.eventlog.10.0.15.nupkg.sha512"
     },
-    "System.IdentityModel.Tokens.Jwt/8.23.0": {
+    "System.Formats.Asn1/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-mUuRjk0KKvF3dlF7CKcnjHn/4TFaWRDGjDRtn1rACitoIflv96apfLD9KPDisyCEuc/0ierocnHCvIXBvCL4Sw==",
-      "path": "system.identitymodel.tokens.jwt/8.23.0",
-      "hashPath": "system.identitymodel.tokens.jwt.8.23.0.nupkg.sha512"
+      "sha512": "sha512-v74r4sIPf6jj80nBIISv4duxjrEvuyAOPQFHb7EePO7elvjfjGsdMpG8lbTm1nG+osyvXLg80A9qsygaTfsjrQ==",
+      "path": "system.formats.asn1/10.0.15",
+      "hashPath": "system.formats.asn1.10.0.15.nupkg.sha512"
+    },
+    "System.IdentityModel.Tokens.Jwt/8.25.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-U+k7OUddECAW1A+6WK4qMMTMIc6oXPlEEgJwT4xFJ9xYzQF56UI/UgWIsBAzWLE8WoNdpyx/mDclkEMjUh9fJg==",
+      "path": "system.identitymodel.tokens.jwt/8.25.0",
+      "hashPath": "system.identitymodel.tokens.jwt.8.25.0.nupkg.sha512"
+    },
+    "System.IO.Packaging/8.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KYkIOAvPexQOLDxPO2g0BVoWInnQhPpkFzRqvNrNrMhVT6kqhVr0zEb6KCHlptLFukxnZrjuMVAnxK7pOGUYrw==",
+      "path": "system.io.packaging/8.0.1",
+      "hashPath": "system.io.packaging.8.0.1.nupkg.sha512"
+    },
+    "System.IO.Pipelines/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Bxi7ZSLsASDtvtbtY+4+6L57SnzoQoRuI75s7KCd+uNFarmLwOBPHhtZDgyR/tFeDcoJ2fxvvwV3anuDK5odeg==",
+      "path": "system.io.pipelines/10.0.15",
+      "hashPath": "system.io.pipelines.10.0.15.nupkg.sha512"
     },
     "System.Memory.Data/8.0.1": {
       "type": "package",
@@ -1176,26 +1446,54 @@
       "path": "system.memory.data/8.0.1",
       "hashPath": "system.memory.data.8.0.1.nupkg.sha512"
     },
-    "System.Security.Cryptography.Pkcs/8.0.1": {
+    "System.Security.Cryptography.Pkcs/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-CoCRHFym33aUSf/NtWSVSZa99dkd0Hm7OCZUxORBjRB16LNhIEOf8THPqzIYlvKM0nNDAPTRBa1FxEECrgaxxA==",
-      "path": "system.security.cryptography.pkcs/8.0.1",
-      "hashPath": "system.security.cryptography.pkcs.8.0.1.nupkg.sha512"
+      "sha512": "sha512-4jEv/lXDuQkh60lPU3hlwASErXdv1ZMKmsxVuBfZWiVKT5Q2QGo58kTa6rN519+PU+m4Hsj1m3yT8fN+Xw0XZw==",
+      "path": "system.security.cryptography.pkcs/10.0.15",
+      "hashPath": "system.security.cryptography.pkcs.10.0.15.nupkg.sha512"
     },
-    "System.Security.Cryptography.ProtectedData/8.0.0": {
+    "System.Security.Cryptography.ProtectedData/10.0.15": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-+TUFINV2q2ifyXauQXRwy4CiBhqvDEDZeVJU7qfxya4aRYOKzVBpN+4acx25VcPB9ywUN6C0n8drWl110PhZEg==",
-      "path": "system.security.cryptography.protecteddata/8.0.0",
-      "hashPath": "system.security.cryptography.protecteddata.8.0.0.nupkg.sha512"
+      "sha512": "sha512-AG49oTxB0R4YQJzeIIHRgqyaI3SOT8Q8vEfGUcju2WxOvsBkDJU4FKTQ8gYQAYCxmHOHqyJL0UDGcCf8nzRoiw==",
+      "path": "system.security.cryptography.protecteddata/10.0.15",
+      "hashPath": "system.security.cryptography.protecteddata.10.0.15.nupkg.sha512"
     },
-    "System.Security.Cryptography.Xml/8.0.4": {
+    "System.Security.Cryptography.Xml/8.0.5": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-1y+ROEEmEOACrQWqRi37GkGHOThPc31m7vezOySpPE9xXN2nTN6ndLYjylvy42aCtQq4owlYhcqaKpQKMDFKFg==",
-      "path": "system.security.cryptography.xml/8.0.4",
-      "hashPath": "system.security.cryptography.xml.8.0.4.nupkg.sha512"
+      "sha512": "sha512-vu85aidUbxTh39CXdo/4mgtDlBNQ0h6k7oq5RIBwV2V2QYbRvtY6XlV3ikwYIyLX/LyaOraVvoCVVYnjFbV4/w==",
+      "path": "system.security.cryptography.xml/8.0.5",
+      "hashPath": "system.security.cryptography.xml.8.0.5.nupkg.sha512"
+    },
+    "System.Text.Encodings.Web/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-AwCSJE3GRsEb6Ku2kiTlbCl7El9+BNB10XB9Tu1oj+X1Gw51jNGgIsiDqm4WKM/YCIIIkfZuJ+CSQ5vvjEOQ1A==",
+      "path": "system.text.encodings.web/10.0.15",
+      "hashPath": "system.text.encodings.web.10.0.15.nupkg.sha512"
+    },
+    "System.Text.Json/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KUTJbYaWXRanRCxW46HMH/UnBpLuerq+xrnfWOep0JpUzPRfYdZ4X0DoMOFEkoZQUeFusPdVFLf92L8Agq+3Zg==",
+      "path": "system.text.json/10.0.15",
+      "hashPath": "system.text.json.10.0.15.nupkg.sha512"
+    },
+    "System.Threading.Channels/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-V0qWqpxL2xmomZRYLdaHp+J590SMiALRXtNZHXMgNIVsM3bK5vDe7noQEzAxYu7IXATMw7rUqwkD5jLwxLR4Sg==",
+      "path": "system.threading.channels/10.0.15",
+      "hashPath": "system.threading.channels.10.0.15.nupkg.sha512"
+    },
+    "System.Threading.RateLimiting/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3hkp+OP+GMUhMx77aPz1t40ClF3Prmh/NklskUy1KkZHfqriOdXBFRu8j9mDhp42GhB3yKnSfXaYunoUy/kADw==",
+      "path": "system.threading.ratelimiting/10.0.15",
+      "hashPath": "system.threading.ratelimiting.10.0.15.nupkg.sha512"
     }
   }
 }
