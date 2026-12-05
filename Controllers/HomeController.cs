@@ -260,7 +260,7 @@ namespace Form.Controllers
                 }
 
                 Response.Headers.CacheControl = "private, max-age=300";
-                return File(photo, "image/jpeg");
+                return File(photo, "image/png");
             }
             catch (Exception ex)
             {
