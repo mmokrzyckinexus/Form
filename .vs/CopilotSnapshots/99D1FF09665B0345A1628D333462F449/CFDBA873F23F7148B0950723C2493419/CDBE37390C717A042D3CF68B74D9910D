@@ -1,0 +1,1408 @@
+﻿@using Microsoft.Graph.Models
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Home Page";
+}
+@model HomeIndexViewModel
+
+@{
+    var directReportsProjection = Model.AzureUser.DirectReports.Select(user => new
+    {
+        displayname = user.DisplayName,
+        userPrincipalName = user.UserPrincipalName
+    }) ?? Enumerable.Empty<object>();
+
+    var directReportsJson = JsonSerializer.Serialize(directReportsProjection);
+    var currentdirectReportGivenName = Model.AzureUser.User.GivenName ?? "";
+    var currentdirectReportSurName = Model.AzureUser.User.Surname ?? "";
+    var currentdirectReportEmail = Model.AzureUser.User.UserPrincipalName ?? "";
+}
+
+<header class="document-header">
+    <h1>FM-2001 Request Form</h1>
+    <span>Rev. 07</span>
+</header>
+
+<div class="text-center mb-3">
+    <span class="badge bg-light border border-success rounded-pill d-inline-flex align-items-center gap-1 py-0" title="@(ViewBag.DatabaseStatus as string ?? "Database status unknown")" aria-label="@(ViewBag.DatabaseStatus as string ?? "Database status unknown")">
+        <span class="@(ViewBag.DatabaseStatus.Contains("successful", StringComparison.OrdinalIgnoreCase) ?? false ? "text-success" : "text-danger")" style="font-size: medium; line-height: 1;" aria-hidden="true">
+            ●</span>
+        <span class="text-black lh-1">@(ViewBag.DatabaseStatus as string ?? "Database status unknown")</span>
+    </span>
+</div>
+
+<div class="text-center mb-3">
+    <h1 class="display-1">Welcome</h1>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="card-title">Questions</h5>
+</div>
+
+<!--component type="typeof(Form.Pages.FormBuilder)" render-mode="ServerPrerendered"
+           param-DirectReportJason="@directReportsJson"
+           param-UserGivenName="@currentdirectReportGivenName"
+           param-UserSurname="@currentdirectReportSurName"
+           param-UserEmail="@currentdirectReportEmail" /-->
+
+<div class="row g-3" style="height:75vh;">
+    <div class="col-md-5" style="overflow:auto;">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Questions</h5>
+
+                <div class="mb-3">
+                    <label class="form-label small">Form subject</label>
+                    <div class="d-flex gap-3 align-items-center">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="formSubject" id="subjectSelf" value="self" checked>
+                            <label class="form-check-label" for="subjectSelf">For me (@currentdirectReportGivenName @currentdirectReportSurName)</label>
+                        </div>
+
+                        @if ((Model.AzureUser.DirectReports ?? Enumerable.Empty<User>()).Any())
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="formSubject" id="subjectDirect" value="direct">
+                                <label class="form-check-label" for="subjectDirect">For a direct report</label>
+                            </div>
+                        }
+                    </div>
+
+                    @if ((Model.AzureUser.DirectReports ?? Enumerable.Empty<User>()).Any())
+                    {
+                        <select id="directReportSelect" class="form-select mt-2">
+                            <option value="">-- choose direct report --</option>
+                            @foreach (var directReport in Model.AzureUser.DirectReports ?? Enumerable.Empty<User>())
+                            {
+                                var email = directReport.UserPrincipalName ?? "";
+                                <option value="@directReport.Id" data-display="@directReport.DisplayName" data-email="@email">@directReport.DisplayName (@(string.IsNullOrEmpty(email) ? "no-email" : email))</option>
+                            }
+                        </select>
+                        <div class="form-text">Selecting a direct report will overwrite preview fields (local, unsaved).</div>
+                    }
+                    else
+                    {
+                        <select id="directReportSelect" class="form-select mt-2" disabled>
+                            <option value="">-- choose direct report --</option>
+                            @foreach (var directReport in Model.AzureUser.DirectReports ?? Enumerable.Empty<User>())
+                            {
+                                var email = directReport.UserPrincipalName ?? "";
+                                <option value="@directReport.Id" data-display="@directReport.DisplayName" data-email="@email">@directReport.DisplayName (@(string.IsNullOrEmpty(email) ? "no-email" : email))</option>
+                            }
+                        </select>
+                    }
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <strong>Filled Out by User Requesting or Changing Access</strong>
+                    </div>
+                    <div class="card-body" style="min-height: 150px;">
+                        <div class="row border rounded h-100">
+                            <div class="d-flex align-items-center">
+                                <span class="me-2"><strong>Name:</strong></span>
+                                <span class="flex-grow-1 text-truncate" id="displayName" style="min-width: 0;">@Model.AzureUser.User.DisplayName</span>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="card-text mb-1"><strong>Email:</strong></span>
+                                <span class="flex-grow-1 text-truncate" id="displayEmail">@Model.AzureUser.User.UserPrincipalName</span>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="card-text mb-1"><strong>Title:</strong></span>
+                                <span class="flex-grow-1 text-truncate" id="displayTitle">@Model.AzureUser.User.JobTitle</span>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="card-text mb-1"><strong>Department:</strong></span>
+                                <span class="flex-grow-1 text-truncate" id="displayDepartment">@Model.AzureUser.User.Department</span>
+                            </div>
+                            <div class="col-md-10">
+                                <span class="card-text mb-1"><strong>Primary Work Location:</strong></span>
+                                <span class="flex-grow-1 text-truncate" id="displayLocation">@Model.AzureUser.User.OfficeLocation</span>
+                            </div>
+                            <div class="col-md-10 mt-2">
+                                <label class="form-label mb-1"><strong>Signature:</strong></label>
+                                <div>
+                                    <canvas id="signatureCanvas" class="border" width="400" height="120" style="touch-action: none; max-width:100%;"></canvas>
+                                </div>
+                                <div class="mt-2">
+                                    <button type="button" id="clearSignature" class="btn btn-sm btn-secondary">Clear</button>
+                                    <button type="button" id="saveSignature" class="btn btn-sm btn-primary">Save</button>
+                                    <span class="form-text ms-2">Click Save to store an image data URL in the hidden field.</span>
+                                </div>
+                                <input type="hidden" id="signatureDataUrl" name="SignatureDataUrl" />
+                            </div>
+                            <div class="col-12" id="managerInfoSection" style="display: block;">
+                                <hr class="my-2">
+                                @if (Model.AzureUser.Manager is User manager)
+                                {
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <span class="card-text mb-1"><strong>Manager:</strong></span>
+                                            <span class="flex-grow-1 text-truncate" id="managerName">@manager.DisplayName</span>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <span class="card-text mb-1"><strong>Manager Email:</strong></span>
+                                            <span class="flex-grow-1 text-truncate" id="managerEmail">@manager.UserPrincipalName</span>
+                                        </div>
+                                    </div>
+                                }
+                                else if (Model.AzureUser.Manager is OrgContact orgContact)
+                                {
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <span class="card-text mb-1"><strong>Manager:</strong></span>
+                                            <span class="flex-grow-1 text-truncate" id="managerName">@orgContact.DisplayName</span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <span class="card-text mb-1"><strong>Manager Email:</strong></span>
+                                            <span class="flex-grow-1 text-truncate" id="managerEmail">@orgContact.Mail</span>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p id="managerNameRow"><strong>Manager:</strong> Not available</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="questionsList" class="mb-3">
+                    <!-- questions rendered here by JS -->
+                </div>
+
+                <div class="mb-3">
+                    <!--<label class="form-label">Add a question</label>
+                    <select id="questionSelect" class="form-select">
+                        <option value="">-- Add a question --</option>
+                        @foreach (var question in Model.AvailableQuestions)
+                        {
+                            <option value="@question.Section">@question.Section</option>
+                        }
+                    </select>-->
+
+                    <label class="form-label">Choose a section to add</label>
+                    <select id="sectionSelect" class="form-select" multiple size="6">
+                        @foreach (var question in Model.AvailableQuestions)
+                        {
+                            <option value="@question.Section">@question.Section</option>
+                        }
+                    </select>
+                    <div id="sectionApplicability" class="mt-2">
+                        @for (var i = 0; i < Model.AvailableQuestions.Count; i++)
+                        {
+                            var question = Model.AvailableQuestions[i];
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="notApplicable_@i"
+                                       name="AvailableQuestions[@i].NotApplicable" value="true"
+                                       data-section-name="@question.Section" checked="checked" />
+                                <input type="hidden" name="AvailableQuestions[@i].NotApplicable" value="false" />
+                                <label class="form-check-label" for="notApplicable_@i">@question.Section - Not applicable</label>
+                            </div>
+                        }
+                    </div>
+                    <div class="mt-2">
+                        <!--<button type="button" class="btn btn-sm btn-primary" onclick="addSection(document.getElementById('sectionSelect').value)">Add section</button>-->
+                        <button type="button" class="btn btn-sm btn-primary" onclick="window.addSection()">Add section</button>
+                    </div>
+                </div>
+
+                <!--<button type="button" onclick="addQuestion(document.getElementById('questionSelect').value)">Add question</button>
+
+                <div class="form-text mb-2">
+                    Each question creates an answer input. Typing an answer will update the mapped preview field in realtime.
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button id="btnResetQuestions" class="btn btn-secondary">Reset questions</button>
+                    <button id="btnClearAnswers" class="btn btn-outline-secondary">Clear answers</button>
+                </div>-->
+            </div>
+        </div>
+
+        <div id="previewWrapper" class="card d-none">
+            <div class="card-body">
+                <div id="previewQuestions" class="mt-4 d-none" style="background-color: red">
+                    <div id="questionsPreviewList"
+                         class="border rounded p-2"
+                         style="min-height:100px; background-color:black;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="emptyPlaceholder" class="card text-muted text-center p-5"> </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const bio = document.getElementById('bio');
+        const previewWrapper = document.getElementById('previewWrapper');
+        const emptyPlaceholder = document.getElementById('emptyPlaceholder');
+        const previewName = document.getElementById('previewName');
+        const previewEmail = document.getElementById('previewEmail');
+        const previewBio = document.getElementById('previewBio');
+        const wordFrame = document.getElementById('wordFrame');
+        const includeIframe = document.getElementById('includeIframe');
+        const btnSave = document.getElementById('btnSave');
+        const btnReset = document.getElementById('btnReset');
+        const previewQuestions = document.getElementById('previewQuestions');
+        const subjectSelfRadio = document.getElementById('subjectSelf');
+        const subjectDirectRadio = document.getElementById('subjectDirect');
+        const managerInfoSection = document.getElementById('managerInfoSection');
+        const directReportSelect = document.getElementById('directReportSelect');
+        const displayName = document.getElementById('displayName');
+        const displayEmail = document.getElementById('displayEmail');
+        const displayTitle = document.getElementById('displayTitle');
+        const managerNameSpan = document.getElementById('managerName');
+        const managerEmailSpan = document.getElementById('managerEmail');
+
+        const currentUserName = document.getElementById('displayName').textContent;
+        const currentUserEmail = document.getElementById('displayEmail').textContent;
+        const currentUserTitle = document.getElementById('displayTitle').textContent;
+
+        const originalName = displayName.textContent;
+        const originalEmail = displayEmail.textContent;
+        const originalTitle = displayTitle.textContent;
+        const originalManagerName = managerNameSpan ? managerNameSpan.textContent.trim() : '';
+        const originalManagerEmail = managerEmailSpan ? managerEmailSpan.textContent.trim() : '';
+
+        (function()
+        {
+            const canvas = document.getElementById('signatureCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            let drawing = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            function getPos(e)
+            {
+                const rect = canvas.getBoundingClientRect();
+                if (e.touches && e.touches.length > 0)
+                {
+                    const t = e.touches[0];
+                    return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+                }
+                return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+            }
+
+            function start(e)
+            {
+                e.preventDefault();
+                drawing = true;
+                const pos = getPos(e);
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            function move(e)
+            {
+                if (!drawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                lastX = pos.x;
+                lastY = pos.y;
+            }
+            function end()
+            {
+                drawing = false;
+            }
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            canvas.addEventListener('mouseup', end);
+            canvas.addEventListener('mouseout', end);
+            canvas.addEventListener('touchstart', start);
+            canvas.addEventListener('touchmove', move);
+            canvas.addEventListener('touchend', end);
+
+            document.getElementById('clearSignature').addEventListener('click', () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                document.getElementById('signatureDataUrl').value = '';
+            });
+
+            document.getElementById('saveSignature').addEventListener('click', () => {
+                document.getElementById('signatureDataUrl').value = canvas.toDataURL('image/png');
+                alert('Signature saved!');
+            });
+        })();
+
+        function showCurrentUser()
+        {
+            if (displayName) displayName.textContent = originalName || '';
+            if (displayEmail) displayEmail.textContent = originalEmail || '';
+            if (displayTitle) displayTitle.textContent = originalTitle || '';
+            if (managerNameSpan) managerNameSpan.textContent = originalManagerName || 'Not Available';
+            if (managerEmailSpan) managerEmailSpan.textContent = originalManagerEmail || 'Not Available';
+            if (managerInfoSection) managerInfoSection.style.display = 'block';
+        }
+
+        function clearForDirectReportNoSelection()
+        {
+            if (displayName) displayName.textContent = '-- Select a direct report --';
+            if (displayEmail) displayEmail.textContent = '-- Select a direct report --';
+            if (displayTitle) displayTitle.textContent = '-- Select a direct report --';
+            if (managerNameSpan) managerNameSpan.textContent = 'Not Available';
+            if (managerEmailSpan) managerEmailSpan.textContent = 'Not Available';
+            if (managerInfoSection) managerInfoSection.style.display = 'block';
+        }
+
+        function onSubjectChange()
+        {
+            const isSelf = subjectSelfRadio && subjectSelfRadio.checked;
+            if (directReportSelect) directReportSelect.disabled = !(isSelf && directReportSelect.options.length > 1);
+            if (isSelf)
+            {
+                showCurrentUser();
+                if (directReportSelect) directReportSelect.selectedIndex = 0;
+                else
+                {
+                    if (!directReportSelect || !directReportSelect.value) clearForDirectReportNoSelection();
+                }
+            }
+        }
+
+        async function fetchAndApplyUserDetails(userId)
+        {
+            try
+            {
+                const response = await fetch(`/Home/UserDetails/${encodeURIComponent(userId)}`);
+                if (!response) throw new Error('Failed to fetch user details');
+                const userData = await response.json();
+                if (displayName) displayName.textContent = userData.userDisplayName || 'Unknown';
+                if (displayEmail) displayEmail.textContent = userData.userEmail || 'no-email';
+                if (displayTitle) displayTitle.textContent = userData.userTitle || 'Not Available';
+                if (managerNameSpan) managerNameSpan.textContent = userData.managerName || 'Not Available';
+                if (managerEmailSpan) managerEmailSpan.textContent = userData.managerEmail || 'Not Available';
+                if (managerInfoSection) managerInfoSection.style.display = 'block';
+            }
+            catch (error)
+            {
+                console.error('Error fetching user details:', error);
+                if (displayName) displayName.textContent = '-- Select a direct report --';
+                if (displayEmail) displayEmail.textContent = '-- Select a direct report --';
+                if (displayTitle) displayTitle.textContent = '-- Select a direct report --';
+                if (managerNameSpan) managerNameSpan.textContent = 'Not Available';
+                if (managerEmailSpan) managerEmailSpan.textContent = 'Not Available';
+                if (managerInfoSection) managerInfoSection.style.display = 'block';
+            }
+        }
+
+        if (subjectSelfRadio) subjectSelfRadio.addEventListener('change', onSubjectChange);
+        if (subjectDirectRadio) subjectDirectRadio.addEventListener('change', onSubjectChange);
+
+        if (directReportSelect)
+        {
+            directReportSelect.addEventListener('change', function() {
+                if (subjectSelfRadio && subjectSelfRadio.checked) return;
+                if (this.value)
+                {
+                    fetchAndApplyUserDetails(this.value);
+                }
+                else
+                {
+                    clearForDirectReportNoSelection();
+                }
+            });
+        }
+
+        onSubjectChange();
+
+        function resetUserInfo()
+        {
+            if (subjectSelfRadio.checked)
+            {
+                displayName.textContent = originalName;
+                displayEmail.textContent = originalEmail;
+                if (managerInfoSection) managerInfoSection.style.display = 'block';
+                if (directReportSelect) directReportSelect.value = '';
+            }
+            else if (subjectDirectRadio.checked)
+            {
+                displayName.textContent = '-- Select a direct report --';
+                displayEmail.textContent = '-- Select a direct report --';
+                displayTitle.textContent = '-- Select a direct report --';
+                console.log('subjectDirectRadio');
+                if (managerInfoSection) managerInfoSection.style.display = 'none';
+                if (directReportSelect) directReportSelect.value = '';
+            }
+        }
+
+        function resetPreview()
+        {
+            const questionsList = document.getElementById('questionsList');
+            if (questionsList) questionsList.innerHTML = '';
+
+            const previewSection = document.querySelector('[id*="preview"]');
+            if (previewSection) previewSection.innerHTML = '';
+        }
+
+        function updateDisplay()
+        {
+            const isFormForMe = subjectSelfRadio.checked;
+
+            if (managerInfoSection) managerInfoSection.style.display = isFormForMe ? 'block' : 'none';
+
+            resetPreview();
+
+            if (isFormForMe)
+            {
+                if (directReportSelect) directReportSelect.value = '';
+                document.getElementById('displayName').textContent = currentUserName;
+                document.getElementById('displayEmail').textContent = currentUserEmail;
+                document.getElementById('displayTitle').textContent = currentUserTitle;
+            }
+        }
+
+        if (subjectSelfRadio) subjectSelfRadio.addEventListener('change', updateDisplay), console.log("subjectSelfRadio changed");
+        if (subjectDirectRadio) subjectDirectRadio.addEventListener('change', updateDisplay), console.log("subjectDirectRadio changed");
+
+        if (directReportSelect)
+        {
+            directReportSelect.addEventListener('change', function() {
+                resetPreview();
+
+                if (this.value)
+                {
+                    const selectedOption = this.options[this.selectedIndex];
+                    const displayName = selectedOption.getAttribute('data-display');
+                    const email = selectedOption.getAttribute('data-email');
+                    const title = selectedOption.getAttribute('data-title');
+
+                    displayName.textContent = displayName || 'Unknown';
+                    displayEmail.textContent = email || 'no-email';
+                    displayTitle.textContent = title || 'Not Available';
+
+                    const managerNameSpan = document.getElementById('managerName');
+                    const managerEmailSpan = document.getElementById('managerEmail');
+                    if (managerNameSpan) managerNameSpan.textContent = 'Not Available';
+                    if (managerEmailSpan) managerEmailSpan.textContent = 'Not Available';
+                }
+                else
+                {
+                    displayName.textContent = '-- Select a direct report --';
+                    displayEmail.textContent = '-- Select a direct report --';
+                    displayTitle.textContent = '-- Select a direct report --';
+
+                    const managerNameSpan = document.getElementById('managerName');
+                    const managerEmailSpan = document.getElementById('managerEmail');
+                    if (managerNameSpan) managerNameSpan.textContent = 'Not Available';
+                    if (managerEmailSpan) managerEmailSpan.textContent = 'Not Available';
+                }
+            });
+        }
+        updateDisplay();
+        resetUserInfo();
+
+        document.getElementById("directReportSelect").disabled = true;
+
+        document.addEventListener("DOMContentLoaded", function () {
+           document.getElementById("subjectSelf").addEventListener("change", function () {
+               if (this.checked)
+               {
+                   document.getElementById("directReportSelect").disabled = true;
+                   document.getElementById("directReportSelect").selectedIndex = 0;
+               }
+               console.log("fired");
+           })
+       
+           if (document.getElementById("subjectDirect"))
+           {
+               document.getElementById("subjectDirect").addEventListener("change", function () {
+                   if (this.checked)
+                   {
+                      document.getElementById("directReportSelect").disabled = false;
+                   }
+               })
+           }
+        })
+       
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const res = await fetch('/Home/DatabaseStatus');
+            }
+            catch (e) {
+
+            }
+        })
+
+        // Flag to show preview only after first typing
+
+        //const availableQuestions = @Html.Raw(JsonSerializer.Serialize(Model.AvailableQuestions));
+
+        const initialFirst = '@(currentdirectReportGivenName)';
+        const initialLast = '@(currentdirectReportSurName)';
+        const initialEmail = '@(currentdirectReportEmail)';
+
+        //const addedQuestions = [];
+        let instanceCounter = 0;
+
+        function updateQuestionsPreview()
+        {
+            console.log('questions updated:', addedQuestions);
+            //previewWrapper.classList.remove('d-none');
+            //emptyPlaceholder.classList.remove('d-none');
+
+            //questionsPreview.innerHTML = '';
+            if (addedQuestions.length === 0)
+            {
+               previewQuestions.classList.add('d-none');
+               return;
+            }
+
+            previewQuestions.classList.remove('d-none');
+            const questionsPreviewList = document.getElementById('questionsPreviewList');
+            if (questionsPreviewList) questionsPreviewList.innerHTML = '';
+            addedQuestions.forEach((question, idx) => {
+                const item = document.createElement('div');
+                item.className = 'mb-2';
+                item.innerHTML = `<strong>${question.label}:</strong> ${question.value || '<em>(no answer)</em>'}`;
+                previewQuestions.appendChild(item);
+            });
+        }
+
+         /*async function checkDatabaseStatus()
+         {
+             try
+             {
+                 const result = await fetch('@Url.Action("DatabaseStatus", "HomeController")');
+                 console.log('Database status response:', result);
+                 if (!result.ok) throw new Error('Network response was not ok');
+                 console.log('here');
+                 const data = await result.json();
+                 console.log('here1');
+                 const statusBadge = document.getElementById('dbStatusBadge');
+                 const statusText = document.getElementById('dbStatusText');
+                 console.log('here2');
+                 statusBadge.title = data.message || '';
+
+                 if (data.isConnected) {
+                     statusBadge.className = 'badge bg-success';
+                     statusText.textContent = 'Database OK';
+                 } else {
+                     statusBadge.className = 'badge bg-danger';
+                     statusText.textContent = 'Database Error';
+                 }
+                 console.log('here3');
+             }
+             catch (error)
+             {
+                 console.error('Error checking database status:', error);
+                 const statusBadge = document.getElementById('dbStatusBadge');
+                 const statusText = document.getElementById('dbStatusText');
+                 statusBadge.className = 'badge bg-danger';
+                 statusText.textContent = 'Database Error';
+                 console.log('here4');
+             }
+         }*/
+
+         /*const answers = {
+             lastName = initialLast || '',
+             email = initialEmail || '',
+             bio: ''
+         };*/
+
+
+         /*function addQuestion()
+         {
+             const id = document.getElementById('questionSelect').value;
+             const def = availableQuestions.find(question => question.id === id);
+             if (!def) return;
+         }*/
+
+         //let hasTyped = false;
+
+         /*function showPreviewIfNeeded() {
+             if (!hasTyped) {
+                 previewWrapper.classList.remove('d-none');
+                 emptyPlaceholder.classList.add('d-none');
+                 hasTyped = true;
+                 btnSave.disabled = false;
+             }
+         }*/
+
+         /*function renderQuestion(def)
+         {
+             const container = document.getElementById('questionsList');
+             
+             let html = `<div class="mb-3">
+                         <label class="form-label">${def.label}</label`;
+
+             switch (def.type)
+             {
+                 case "text":
+                     html += `<input class="form-control" name="Question[${def.id}].value"/>`;
+                     break;
+                 case "singleselect":
+                     html += `<select class="form-select" name="Question[${def.id}].value">`;
+                     break;
+                 case "multiselect":
+                     def.options.forEach(options => {
+                         html += `<div class="form-check">
+                                     <input class="form-check-input" type="checkbox" name="Questi[${def.id}].value"value="${options.value}" />
+                                     <label class="form-check-label">${options}</label>
+                                 </div>`;
+                     });
+                     break;
+                 // add more types as needed
+             }
+
+             html += `<input type="hidden" name="Question[${def.id}].target" value="${def.target}" />`;
+             container.insertAdjacentHTML('beforeend', html);
+         }*/
+        
+        const availableQuestions = @Html.Raw(JsonSerializer.Serialize(Model.AvailableQuestions));
+        //console.log('available: ', availableQuestions);
+        let addedQuestions = [];
+
+        /*window.addSection = function(sectionName) {
+            const selection = document.getElementById('sectionSelect');
+            let selectedNames = [];
+            console.log(selection);
+            if (sectionName)
+            {
+                selectedNames = [sectionName];
+            }
+            else if (selection)
+            {
+                selectedNames = Array.from(selection.selectedOptions).map(option => option.value).filter(v => v);
+            }
+
+            if (selectedNames.length === 0)
+            {
+                console.warn('Nothing in selectedNames');
+                return;
+            }
+
+            const questionContainer = document.getElementById('questionsList');
+            if (!questionContainer) return console.error('questionsList container not found');
+
+            selectedNames.forEach(name => {
+                const sectionDef = (availableQuestions || []).find(s => (s.Section === name) || (s.section === name));
+                const sectionId = `section_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+
+                const section = document.createElement('div');
+                section.className = 'mb-4 border rounded p-3 bg-light';
+                section.id = sectionId;
+
+                const header = document.createElement('div');
+                header.className = 'd-flex justify-content-between align-items-center mb-2';
+                const title = document.createElement('strong');
+                title.textContent = sectionDef?.Section ?? name;
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'btn btn-sm btn-outline-danger';
+                removeButton.textContent = 'Remove Section';
+                removeButton.addEventListener('click', () => {
+                    for (let i = addedQuestions.length - 1; i >= 0; i--)
+                    {
+                        if (addedQuestions[i].sectionId === sectionId)
+                        {
+                            addedQuestions.splice(i, 1);
+                        }
+                    }
+                    section.remove();
+                    updateQuestionsPreview();
+                });
+                header.appendChild(title);
+                header.appendChild(removeButton);
+                section.appendChild(header);
+
+                const questionsHolder = document.createElement('div');
+                questionsHolder.className = 'section-questions';
+                section.appendChild(questionsHolder);
+                console.log('Section div:', section);
+                questionContainer.appendChild(section);
+
+                const questionsInSection = sectionDef?.Questions || [];
+                questionsInSection.forEach(question => {
+                    window.addQuestionToSection(question.Id ?? question.id ?? question.Id);
+                    
+                    const maybeLast = questionContainer.lastElementChild;
+                    if (maybeLast)
+                    {
+                        questionsHolder.appendChild(maybeLast);
+                        const instanceId = maybeLast.dataset.instanceId;
+                        if (instanceId)
+                        {
+                            const rec = addedQuestions.find(r => r.instanceId === instanceId);
+                            if (rec) rec.sectionId = sectionId;
+                        }
+                    }
+                });
+                updateQuestionsPreview();
+            });
+        };
+        
+        document.querySelectorAll('button[onclick^="addQuestion"]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const selection = document.getElementById('questionSelect');
+                if (selection) window.addQuestion(selection.value);
+            });
+        });*/
+
+        window.addQuestion = function(id) {
+            if (!id) return;
+            let def = null;
+            for (const sec of availableQuestions || [])
+            {
+                def = (sec.Questions || []).find(q => (q.Id && q.Id === id) || (q.Id && q.Id === id));
+                if (def) break;
+            }
+            if (!def) def = availableQuestions.flatMap(question => question.Questions || []).find(q => (q.Id && q.Id === id) || (q.id && q.id === id));
+            if (!def) return;
+
+            instanceCounter++;
+            const container = document.getElementById('questionsList');
+            if (!container) return console.error('questionsList not found');
+            
+            const wrapper = document.createElement('div');
+            wrapper.className = 'mb-3 border rounded p-2 bg-white';
+            wrapper.dataset.defId = id;
+            wrapper.dataset.instanceId = `instance_${instanceCounter}`;
+            
+            const questionRecord = {
+                instanceId: wrapper.dataset.instanceId,
+                label: def.Label ?? def.label ?? 'Question',
+                questionId: def.Id ?? def.id,
+                target: def.Target ?? def.target,
+                type: def.Type ?? def.type,
+                sectionId: null
+            };
+            
+            const title = document.createElement('label');
+            title.className = 'mb-2';
+            title.innerHTML = `<strong class="h6 m-0">${questionRecord.label}</strong>`;
+            wrapper.appendChild(title);
+
+            function setTargetValue(value)
+            {
+                questionRecord.value = value;
+                if (def.Target)
+                {
+                    if (typeof renderPreviewFromAnswers === 'function')
+                    {
+                        window.answers = window.answers || {};
+                        window.answers[def.Target] = value;
+                        renderPreviewFromAnswers();
+                    }
+                }
+                updateQuestionsPreview();
+            }
+            
+            const typeVal = (typeof def.Type === 'number') ? def.Type : (def.Type || '').toString().toLowerCase();
+            const options = def.Questions || [];
+
+            if (typeVal === 'text' || typeVal === 0)
+            {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'form-control';
+                input.addEventListener('input', e => setTargetValue(e.target.value));
+                wrapper.appendChild(input);
+                input.placeholder = 'Type answer...';
+            }
+            else if (typeVal === 'singleselect' || typeVal === 1)
+            {
+                const select = document.createElement('select');
+                select.className = 'form-select';
+                select.appendChild(new Option('-- choose --', ''));
+                options.forEach(opt => select.appendChild(new Option(opt, opt)));
+                select.addEventListener('change', e => setTargetValue(e.target.value));
+                wrapper.appendChild(select);
+            }
+            else if (typeVal === 'multiselect' || typeVal === 2)
+            {
+                const select = document.createElement('select');
+                select.className = 'form-select';
+                select.multiple = true;
+                options.forEach(opt => select.appendChild(new Option(opt, opt)));
+                select.addEventListener('change', () => {
+                    const vals = Array.from(select.selectedOptions).map(o => o.value);
+                    setTargetValue(vals.join(', '));
+                });
+                wrapper.appendChild(select);
+            }
+            else if (typeVal === 'checkbox' || typeVal === 3)
+            {
+                options.forEach((option, i) => {
+                    const checkboxDiv = document.createElement('div');
+                    checkboxDiv.className = 'form-check';
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.className = 'form-check-input';
+                    cb.id = `checkbox_${instanceCounter}_${i}`;
+                    cb.value = option;
+                    cb.addEventListener('change', () => {
+                        const checkedValues = Array.from(wrapper.querySelectorAll('input[type=checkbox]:checked')).map(c => c.value);
+                        questionRecord.values = checkedValues;
+                        questionRecord.value = checkedValues.join(', ');
+                        updateQuestionsPreview();
+                    });
+                    
+                    const label = document.createElement('label');
+                    label.className = 'form-check-label ms-1';
+                    label.textContent = option;
+                    label.htmlFor = cb.id;
+                    checkboxDiv.appendChild(cb);
+                    checkboxDiv.appendChild(label);
+                    wrapper.appendChild(checkboxDiv);
+                });
+            }
+            else
+            {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'form-control';
+                input.placeholder = 'Type answer...';
+                input.addEventListener('input', e => setTargetValue(e.target.value));
+                wrapper.appendChild(input);
+            }
+
+            /*const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.className = 'btn btn-sm btn-outline-danger mt-2';
+            removeButton.textContent = 'Remove';
+            removeButton.addEventListener('click', () => {
+                const index = addedQuestions.findIndex(q => q.instanceId === questionRecord.instanceId);
+                if (index >= 0) addedQuestions.splice(index, 1);
+                wrapper.remove();
+                updateQuestionsPreview();
+            });
+            
+            wrapper.appendChild(removeButton);*/
+
+            addedQuestions.push(questionRecord);
+
+            container.appendChild(wrapper);
+            updateQuestionsPreview();
+        };
+
+        function updateNotApplicable(sectionName)
+        {
+            const checkbox = Array.from(document.querySelectorAll('#sectionApplicability input[data-section-name]'))
+                .find(input => input.dataset.sectionName === sectionName);
+            if (!checkbox) return;
+
+            const sectionIsAdded = Array.from(document.querySelectorAll('#questionsList > [data-section-name]'))
+                .some(section => section.dataset.sectionName === sectionName);
+            checkbox.checked = !sectionIsAdded;
+        }
+
+        window.addSection = function (sectionName)
+        {
+            const selection = document.getElementById('sectionSelect');
+            let selectedNames = [];
+
+            if (sectionName)
+            {
+                selectedNames = [sectionName];
+            }
+            else if (selection)
+            {
+                selectedNames = Array.from(selection.selectedOptions).map(option => option.value).filter(v => v);
+            }
+
+            if (selectedNames.length === 0) return console.warn('No sections selected');
+
+            const container = document.getElementById('questionsList');
+            if (!container) return console.error('questionsList container not found');
+
+            selectedNames.forEach(name => {
+                console.log("available questions: ", availableQuestions);
+                const sectionDef = (availableQuestions || []).find(s => (s.Section === name) || (s.section === name));
+                const sectionId = `section_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+
+                const section = document.createElement('div');
+                section.className = 'mb-4 border rounded p-3 bg-light';
+                section.id = sectionId;
+
+                const header = document.createElement('div');
+                header.className = 'd-flex justify-content-between align-items-center mb-2';
+                const title = document.createElement('strong');
+                title.textContent = sectionDef?.Section ?? name;
+                const removeSectionButton = document.createElement('button');
+                removeSectionButton.type = 'button';
+                removeSectionButton.className = 'btn btn-outline-danger btn-sm';
+                removeSectionButton.textContent = 'Remove Section';
+                removeSectionButton.addEventListener('click', () => {
+                    for (let i = addedQuestions.length - 1; i >= 0; i--) {
+                        if (addedQuestions[i].sectionId === sectionId)
+                        {
+                            addedQuestions.splice(i, 1);
+                        }
+                    }
+                    section.remove();
+                    updateNotApplicable(name);
+                    updateQuestionsPreview();
+                });
+                header.appendChild(title);
+                header.appendChild(removeSectionButton);
+                section.appendChild(header);
+
+                const listHolder = document.createElement('div');
+                listHolder.className = 'section-questions';
+                section.appendChild(listHolder);
+                
+                container.appendChild(section);
+                updateNotApplicable(name);
+
+                const questionsInSection = sectionDef?.Questions || [];
+                questionsInSection.forEach(question => {
+                    window.addQuestion(question.Id ?? question.id ?? question.Id);
+                    const maybeLast = container.lastElementChild;
+                    if (!maybeLast) return;
+
+                    const hasTitle = maybeLast.querySelector('.question-title, strong.h6, .form-label');
+                    if (!hasTitle)
+                    {
+                        const titleEl = document.createElement('div');
+                        titleEl.className = 'mb-2 question-title';
+                        titleEl.innerHTML = `<strong class="h6 m-0">${question.Label ?? question.label ?? 'Question'}</strong>`;
+                        maybeLast.insertBefore(titleEl, maybeLast.firstChild);
+                    }
+
+                    listHolder.appendChild(maybeLast);
+                    const instanceId = maybeLast.dataset.instanceId;
+                    if (instanceId)
+                    {
+                        const rec = addedQuestions.find(r => r.instanceId === instanceId);
+                        if (rec) rec.sectionId = sectionId;
+                    }
+                });
+
+                updateQuestionsPreview();
+            })
+        };
+
+        document.querySelectorAll('button[onclick^="addQuestion"]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const selection = document.getElementById('questionSelect');
+                if (selection) window.addQuestion(selection.value);
+            });
+        });
+
+        /*window.addQuestionToSection = function(question, sectionId, parentContainer)
+        {
+            const instanceId = `question_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+            const questionDiv = renderQuestions(question, instanceId, sectionId);
+            parentContainer.appendChild(questionDiv);
+            console.log('parent constainer', parentContainer);
+
+            addedQuestions.push({
+                instanceId: instanceId,
+                label: question.Label,
+                questionId: question.Id,
+                target: question.Target,
+                type: question.Type,
+                sectionId: sectionId
+            });
+        };*/
+
+        /*function renderQuestions(questions, instanceId, sectionId)
+        {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'mb-3';
+            questionDiv.dataset.instanceId = instanceId;
+            questionDiv.dataset.sectionId = sectionId;
+            console.log('question div:', questionDiv);
+
+            const label = document.createElement('label');
+            label.className = 'form-label';
+            label.textContent = questions.label;
+            console.log('label:', label);
+            questionDiv.appendChild(label);
+
+            console.log('question div2:', questionDiv);
+            console.log('quesions:', questions);
+            switch (questions.Type)
+            {
+                case 'Text':
+                case 0:
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'form-control';
+                    input.dataset.instanceId = instanceId;
+                    questionDiv.appendChild(input);
+                    break;
+
+                case 'Checkbox':
+                case 3:
+                    if (questions.Questions)
+                    {
+                        questions.Questions.forEach((option, idx) => {
+                            const checkboxDiv = document.createElement('div');
+                            checkboxDiv.className = 'form-check';
+                            const checkId = `${questions.Id}_check_${idx}`;
+                            checkboxDiv.innerHTML = `<input class="form-check-input" type="checkbox" value="${option}" id="${checkId}" data-instance-id="${instanceId}" />
+                                                     <label class="form-check-label" for="${checkId}">${option}</label>`;
+                            questionDiv.appendChild(checkboxDiv);
+                        });
+                    }
+                    break;
+
+                case 'SingleSelect':
+                case 1:
+                case 'MultiSelect':
+                case 2:
+                    const select = document.createElement('select');
+                    select.className = 'form-select';
+                    select.multiple = (question.type === 'MultiSelect');
+                    select.dataset.instanceId = instanceId;
+
+                    const emptyOption = document.createElement('option');
+                    emptyOption.value = '';
+                    emptyOption.textContent = '-- Select --';
+                    select.appendChild(emptyOption);
+
+                    if (questions.Questions)
+                    {
+                        questions.Questions.forEach(option => {
+                            const optionEl = document.createElement('option');
+                            optionEl.value = option;
+                            optionEl.textContent = option;
+                            select.appendChild(optionEl);
+                        });
+                    }
+                    questionDiv.appendChild(select);
+                    break;
+            }
+            console.log('question div3:', questionDiv);
+            return questionDiv;
+        }*/
+
+        /* let increment = 1;
+         window.addSection = function(id) {
+             if (!id) return;
+             const selection = document.getElementById('sectionSelect');
+             if (!selection) return console.warn('sectionSelect not found');
+             const selectedIds = Array.from(selection.selectedOptions).map(o => o.value).filter(v => v);
+             if (selectedIds.length === 0) return console.log('No questions selected for section');
+
+             const container = document.getElementById('questionsList');
+             if (!container) return console.error('questionsList not found');
+
+             const firstId = selectedIds[0];
+             const firstDef = (availableQuestions || []).find(q => (q.id && q.id === firstId) || (q.Id && q.Id === firstId));
+             //sectionName = firstDef ? firstDef.Label || firstDef.label || `Section (${selectedIds.length} questions)` : `Section (${selectedIds.length} questions)`;
+            sectionName = id;
+             console.log(increment);
+
+             const sectionId = `section_${Date.now()}`;
+             const section = document.createElement('div');
+             section.className = 'mb-4 border rounded p-3 bg-light';
+             section.id = sectionId;
+
+             const header = document.createElement('div');
+             header.className = 'd-flex justify-content-between align-items-center mb-2';
+             const title = document.createElement('strong');
+             title.textContent = sectionName;
+             const removeSection = document.createElement('button');
+             removeSection.type = 'button';
+             removeSection.className = 'btn btn-sm btn-outline-danger';
+             removeSection.textContent = 'Remove section';
+             removeSection.addEventListener('click', () => {
+                 for (let i = addedQuestions.length - 1; i >= 0; i--)
+                 {
+                     if (addedQuestions[i].sectionId === sectionId)
+                     {
+                         addedQuestions.splice(i, 1);
+                     }
+                 }
+                 section.remove();
+                 updateQuestionsPreview();
+             });
+             header.appendChild(title);
+             header.appendChild(removeSection);
+             section.appendChild(header);
+             container.appendChild(section);
+
+             const listHolder = document.createElement('div');
+             listHolder.className = 'section-questions';
+             section.appendChild(listHolder);
+
+             container.appendChild(section);
+
+             selectedIds.forEach(id => {
+                 window.addQuestion(id);
+
+                 const maybeLast = container.lastElementChild;
+                 if (!maybeLast) return;
+
+                 listHolder.appendChild(maybeLast);
+
+                 const instanceId = maybeLast.dataset.instanceId;
+                 if (instanceId)
+                 {
+                     const rec = addedQuestions.find(r => r.instanceId === instanceId);
+                     if (rec) rec.sectionId = sectionId;
+                 }
+             });
+             updateQuestionsPreview();
+         };*/
+         
+
+         /*window.addQuestion = function(id) {
+             if (!id) return;
+             const def = availableQuestions.find(question => (question.id && question.id === id) || (question.Id && question.Id === id));
+             if (!def) return;
+             
+             instanceCounter++;
+             const container = document.getElementById('questionsList');
+             if (!container)
+             {
+                 console.log("#questionsList not found");
+                 return;
+             }
+
+             const wrapper = document.createElement('div');
+             wrapper.className = 'mb-3 border rounded p-2';
+             wrapper.dataset.defId = id;
+             wrapper.dataset.instanceId = `instance_${instanceCounter}`;
+
+             const questionRecord = {
+                 id: id,
+                 instanceId: wrapper.dataset.instanceId,
+                 label: def.label ?? def.Label ?? 'Question',
+                 target: def.target ?? def.Target ?? 'bio',
+                 value: '',
+                 values: []
+             };
+
+             //(window.addQuestion = window.addQuestion || []).push(questionRecord);
+             
+             // Label
+             const label = document.createElement('label');
+             label.className = 'form-label';
+             label.textContent = questionRecord.label;
+             wrapper.appendChild(label);
+             
+             // Helper to set target value and rerender preview
+             function setTargetValue(value) {
+                 if (def.target) {
+                     // target names should match preview mapping: firstName, lastName, email, bio
+                     answers[def.target] = value;
+                     renderPreviewFromAnswers();
+                 }
+             }
+             //console.log(def);
+             // def.Type might be numeric (enum) or string depending on JSON serializer.
+             const typeVal = (typeof def.Type === 'number') ? def.Type : (def.Type || '').toString().toLowerCase();
+             const options = def.Questions || [];
+             console.log(options);
+             
+             // Text
+             if (typeVal === 0 || typeVal === 'text' || typeVal === 'Text'.toLowerCase()) {
+                 const input = document.createElement('input');
+                 input.className = 'form-control';
+                 input.type = 'text';
+                 input.placeholder = 'Type answer...';
+                 input.addEventListener('input', e => setTargetValue(e.target.value));
+                 wrapper.appendChild(input);
+             }
+             // Single select
+             else if (typeVal === 1 || typeVal === 'singleselect' || typeVal === 'singleselect') {
+                 const sel = document.createElement('select');
+                 sel.className = 'form-select';
+                 const opts = def.Questions || [];
+                 sel.appendChild(new Option('-- choose --', ''));
+                 opts.forEach(opt => sel.appendChild(new Option(opt, opt)));
+                 sel.addEventListener('change', e => setTargetValue(e.target.value));
+                 wrapper.appendChild(sel);
+             }
+             // Multi select (native multi)
+             else if (typeVal === 2 || typeVal === 'multiselect' || typeVal === 'multiselect') {
+                 const sel = document.createElement('select');
+                 sel.className = 'form-select';
+                 sel.multiple = true;
+                 const opts = def.questions || [];
+                 opts.forEach(opt => sel.appendChild(new Option(opt, opt)));
+                 sel.addEventListener('change', () => {
+                     const vals = Array.from(sel.selectedOptions).map(o => o.value);
+                     setTargetValue(vals.join(', '));
+                 });
+                 wrapper.appendChild(sel);
+             }
+             // Checkbox list (each option a checkbox)
+             else if (typeVal === 3 || typeVal === 'checkbox' || typeVal === 'Checkbox'.toLowerCase()) {
+                 console.log(typeof typeVal, typeVal);
+                 questionRecord.values = [];
+
+                 //const options = def.questions || [];
+                 options.forEach((option, i) => {
+                     const chkWrap = document.createElement('div');
+                     chkWrap.className = 'form-check';
+                     const cb = document.createElement('input');
+                     cb.className = 'form-check-input';
+                     cb.type = 'Checkbox';
+                     cb.value = option;
+                     cb.id = `chk_${id}_${instanceCounter}_${i}`;
+                     cb.addEventListener('change', () => {
+                         const checked = Array.from(wrapper.querySelectorAll('input[type=checkbox]:checked')).map(i => i.value);
+                         questionRecord.values = checked;
+                         questionRecord.value = checked.join(', ');
+                         updateQuestionsPreview();
+                     });
+
+                     const label = document.createElement('label');
+                     label.className = 'form-check-label ms-1';
+                     label.htmlFor = cb.id;
+                     label.textContent = option;
+                     chkWrap.appendChild(cb);
+                     chkWrap.appendChild(label);
+                     wrapper.appendChild(chkWrap);
+                 });
+             }
+             else {
+                 // fallback to text input
+                 const input = document.createElement('input');
+                 input.className = 'form-control';
+                 input.type = 'text';
+                 input.placeholder = 'Type answer...';
+                 input.addEventListener('input', e => setTargetValue(e.target.value));
+                 wrapper.appendChild(input);
+             }
+             
+             // Remove button
+             const remove = document.createElement('button');
+             remove.type = 'button';
+             remove.className = 'btn btn-sm btn-outline-danger mt-2';
+             remove.textContent = 'Remove';
+             remove.addEventListener('click', () => {
+                 // optionally clear mapped value when removed:
+                 if (def.target) {
+                     // only clear if no other question is mapping to same target; simple approach: reset to server initial
+                     if (def.target === 'firstName') answers.firstName = initialFirst;
+                     if (def.target === 'lastName') answers.lastName = initialLast;
+                     if (def.target === 'email') answers.email = initialEmail;
+                     if (def.target === 'bio') answers.bio = '';
+                     renderPreviewFromAnswers();
+                 }
+                 wrapper.remove();
+             });
+             wrapper.appendChild(remove);
+             
+             questionsList.appendChild(wrapper);
+        };*/
+
+        //window.addQuestion = window.addQuestion;
+
+        // Optional: Clear answers / reset UI wiring
+        /*document.getElementById('btnClearAnswers')?.addEventListener('click', () => {
+            answers.firstName = initialFirst;
+            answers.lastName = initialLast;
+            answers.email = initialEmail;
+            answers.bio = '';
+            // clear text inputs and uncheck boxes
+            const inputs = questionsList.querySelectorAll('input, textarea, select');
+            inputs.forEach(i => {
+                if (i.type === 'checkbox') i.checked = false;
+                else if (i.tagName === 'SELECT') {
+                    if (i.multiple) Array.from(i.options).forEach(o => o.selected = false);
+                    else i.selectedIndex = 0;
+                }
+                else i.value = '';
+            });
+            renderPreviewFromAnswers();
+        });
+
+        document.getElementById('btnResetQuestions')?.addEventListener('click', () => {
+            questionsList.innerHTML = '';
+            answers.firstName = initialFirst;
+            answers.lastName = initialLast;
+            answers.email = initialEmail;
+            answers.bio = '';
+            previewWrapper.classList.add('d-none');
+            emptyPlaceholder.classList.remove('d-none');
+        });*/
+
+         // Wire up events
+         /*[firstName, lastName, email, bio].forEach(el => {
+             el.addEventListener('input', updatePreview);
+         });*/
+
+         /*includeIframe.addEventListener('change', () => {
+             if (hasTyped) updatePreview();
+         });*/
+
+         /*btnReset.addEventListener('click', () => {
+             // reset to values that were prefilled initially (server-provided)
+             firstName.value = '@(Model.AzureUser?.User?.GivenName ?? "")';
+             lastName.value = '@(Model.AzureUser?.User?.Surname ?? "")';
+             email.value = '@(Model.AzureUser?.User?.Mail ?? Model.AzureUser?.User?.UserPrincipalName ?? "")';
+             bio.value = '';
+             // hide preview until user types again
+             previewWrapper.classList.add('d-none');
+             emptyPlaceholder.classList.remove('d-none');
+             hasTyped = false;
+             btnSave.disabled = true;
+             wordFrame.style.display = includeIframe.checked ? '' : 'none';
+         });*/
+
+         // Optional: Save handler (currently just disables state; implement server save if needed)
+         /*btnSave.addEventListener('click', () => {
+             btnSave.disabled = true;
+             // show a quick saved indicator
+             const savedBadge = document.createElement('span');
+             savedBadge.className = 'badge bg-success ms-2';
+             savedBadge.innerText = 'Saved (demo)';
+             document.querySelector('#previewWrapper .card-header').appendChild(savedBadge);
+             setTimeout(() => {
+                 if (savedBadge.parentNode) savedBadge.remove();
+                 btnSave.disabled = false;
+             }, 1500);
+         });*/
+
+         // If the user has already prefilled values, show a preview when they focus or type
+         // (don't show automatically on page load)
+         // But if any value is non-empty and different from server-provided, show preview
+         //const initialFirst = '@(Model.AzureUser?.User?.GivenName ?? "")';
+         //const initialLast = '@(Model.AzureUser?.User?.Surname ?? "")';
+         //const initialEmail = '@(Model.AzureUser?.User?.Mail ?? Model.AzureUser?.User?.UserPrincipalName ?? "")';
+         //if (firstName.value.trim() !== "" || lastName.value.trim() !== "" || email.value.trim() !== "") {
+             // keep preview hidden until user interacts intentionally; uncomment to show immediately:
+             // updatePreview();
+         //}
+    </script>
+}
+
+<!--<div style="display:flex; height:90vh; gap:12px;">
+    <h2>Name: @(Model.AzureUser.User.GivenName)</h2>
+    @if (Model.AzureUser.Manager is Microsoft.Graph.Models.User user)
+    {
+        <h2>Name: @(user.DisplayName), upn: @(user.UserPrincipalName)</h2>
+    }
+    else if (Model.AzureUser.Manager is OrgContact oc)
+    {
+        <h2>NameOC: @(oc.DisplayName), @(oc.Mail)</h2>
+    }
+    else
+    {
+        <p>Manager is not a user or org contact.</p>
+    }
+
+    <ol>
+        @foreach (var directReport in Model.AzureUser.DirectReports)
+        {
+            if (directReport is Microsoft.Graph.Models.User drUser)
+            {
+                <li style="color: black;">Name: @(drUser.DisplayName), upn: @(drUser.UserPrincipalName)</li>
+            }
+            else
+            {
+                <li>Direct report is not a user or org contact.</li>
+            }
+        }
+    </ol>
+</div>-->
