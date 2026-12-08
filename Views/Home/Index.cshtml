@@ -20,7 +20,7 @@
 
 <header class="document-header">
     <h1>FM-2001 Request Form</h1>
-    <span>@DateTime.Now.ToString("MMMM d, yyyy")</span>
+    <span>Rev. 07</span>
 </header>
 
 <div class="text-center mb-3">
@@ -188,6 +188,7 @@
                             <option value="@question.Section">@question.Section</option>
                         }
                     </select>
+
                     <div class="mt-2">
                         <!--<button type="button" class="btn btn-sm btn-primary" onclick="addSection(document.getElementById('sectionSelect').value)">Add section</button>-->
                         <button type="button" class="btn btn-sm btn-primary" onclick="window.addSection()">Add section</button>
@@ -875,6 +876,21 @@
             updateQuestionsPreview();
         };
 
+        function updateNotApplicable(sectionName)
+        {
+            const sectionDef = (availableQuestions || []).find(s => (s.Section === sectionName) || (s.section === sectionName));
+            if (!sectionDef) return;
+
+            console.log("n/a: ", sectionDef.NotApplicable);
+            const sectionIsAdded = Array.from(document.querySelectorAll('#questionsList > [data-section-name]')).some(section => section.dataset.sectionName === sectionName);
+            sectionDef.NotApplicable = sectionIsAdded;
+
+            console.log("n/a: ", sectionDef.NotApplicable);
+            const checkbox = Array.from(document.querySelectorAll('#sectionApplicability input[data-section-name]')).find(input => input.dataset.sectionName === sectionName);
+            if (checkbox) checkbox.checked = !sectionDef.NotApplicable;
+            console.log("n/a: ", sectionDef.NotApplicable);
+        }
+
         window.addSection = function (sectionName)
         {
             const selection = document.getElementById('sectionSelect');
@@ -902,6 +918,7 @@
                 const section = document.createElement('div');
                 section.className = 'mb-4 border rounded p-3 bg-light';
                 section.id = sectionId;
+                section.dataset.sectionName = name;
 
                 const header = document.createElement('div');
                 header.className = 'd-flex justify-content-between align-items-center mb-2';
@@ -919,6 +936,7 @@
                         }
                     }
                     section.remove();
+                    updateNotApplicable(name);
                     updateQuestionsPreview();
                 });
                 header.appendChild(title);
@@ -930,6 +948,7 @@
                 section.appendChild(listHolder);
                 
                 container.appendChild(section);
+                updateNotApplicable(name);
 
                 const questionsInSection = sectionDef?.Questions || [];
                 questionsInSection.forEach(question => {
