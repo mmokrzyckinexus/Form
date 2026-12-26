@@ -128,7 +128,36 @@
                                     <button type="button" id="saveSignature" class="btn btn-sm btn-primary">Save</button>
                                     <span class="form-text ms-2">Click Save to store an image data URL in the hidden field.</span>
                                 </div>
-                                <input type="hidden" id="signatureDataUrl" name="SignatureDataUrl" />
+                                <a class="btn btn-link p-0 mt-1" href="#CybersecurityModal" data-bs-toggle="modal" aria-controls="cybersecurityModal">Cybersecurity Training</a>
+                                <input type="hidden" id="CyberDataUrl" name="CyberDataUrl" />
+                                <div class="modal fade" id="CybersecurityModal" tabindex="-1" aria-labelledby="CybersecurityModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h2 class="modal-title fs-5" id="CybersecurityModalLabel">Cybersecurity Training</h2>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Draw your signature in the box, then select <strong>Save</strong>. Select <strong>Clear</strong> to start over.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a class="btn btn-link p-0 mt-1" href="#SopModal" data-bs-toggle="modal" aria-controls="SopModal">SOP Training</a>
+                                <input type="hidden" id="SopDataUrl" name="SopDataUrl" />
+                                <div class="modal fade" id="SopModal" tabindex="-1" aria-labelledby="SopModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h2 class="modal-title fs-5" id="SopModalLabel">SOP Training</h2>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                Draw your signature in the box, then select <strong>Save</strong>. Select <strong>Clear</strong> to start over.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-12" id="managerInfoSection" style="display: block;">
                                 <hr class="my-2">

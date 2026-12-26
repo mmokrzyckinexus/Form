@@ -1,23 +1,25 @@
-using System.Diagnostics;
+using DocumentFormat.OpenXml.Office.SpreadSheetML.Y2023.MsForms;
 using Form.Models;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.Graph;
-using Microsoft.Graph.Models;
+using Microsoft.Graph.DeviceManagement.DeviceConfigurations.Item.GetOmaSettingPlainTextValueWithSecretReferenceValueId;
 using Microsoft.Graph.Drives;
 using Microsoft.Graph.Me;
-using static Microsoft.Graph.Me.MeRequestBuilder;
-using Microsoft.Kiota.Abstractions;
-using Microsoft.Identity.Web;
-using System.Threading.Tasks;
-using Microsoft.Graph.DeviceManagement.DeviceConfigurations.Item.GetOmaSettingPlainTextValueWithSecretReferenceValueId;
-using System.Text;
-using Microsoft.Data.SqlClient;
-using System.Text.Json;
-using System.IO;
-using System.Text.Json.Serialization;
+using Microsoft.Graph.Models;
 using Microsoft.Graph.Models.Security;
+using Microsoft.Identity.Web;
+using Microsoft.Kiota.Abstractions;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
+using static Microsoft.Graph.Me.MeRequestBuilder;
 
 namespace Form.Controllers
 {
@@ -103,7 +105,7 @@ namespace Form.Controllers
                 _logger.LogError(ex, "Failed to load AvailableQuestions from configuration.");
             }*/
 
-            try
+            /*try
             {
                 var path = Path.Combine(_env.ContentRootPath, "questions.json");
 
@@ -127,7 +129,18 @@ namespace Form.Controllers
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to load questions from JSON file.");
-            }
+            }*/
+
+            var path = Path.Combine(_env.ContentRootPath, "questions.json");
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+            options.Converters.Add(new JsonStringEnumConverter());
+
+            var file = JsonSerializer.Deserialize<QuestionFile>(System.IO.File.ReadAllText(path), options);
+
+            AvailableQuestions.AddRange(file?.AvailableQuestions ?? throw new InvalidDataException("questions.json did not contain valid data."));
         }
 
 
@@ -579,5 +592,11 @@ namespace Form.Controllers
                 return StatusCode(500, new { Success = false, Error = "An error occurred while saving the file to OneDrive." });
             }
         }*/
+    }
+
+    public sealed class QuestionFile
+    {
+        [JsonPropertyName("Available Questions")]
+        public List<SectionQuestionModel> AvailableQuestions { get; set; } = [];
     }
 }
