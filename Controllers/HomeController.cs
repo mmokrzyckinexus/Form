@@ -147,10 +147,14 @@ namespace Form.Controllers
         [AuthorizeForScopes(ScopeKeySection = "Graph:Scopes")]
         public async Task<IActionResult> Index()
         {
+            var connectionString = _configuration.GetConnectionString("DefaultConnection");
+            ViewBag.DatabaseStatus = $"{_configuration.GetConnectionString("DefaultConnection")}";
+            using var connection = new SqlConnection(connectionString);
             try
             {
-                var connectionString = _configuration.GetConnectionString("DefaultConnection");
-                using var connection = new SqlConnection(connectionString);
+                //var connectionString = _configuration.GetConnectionString("DefaultConnection");
+                //ViewBag.DatabaseStatus = $"{_configuration.GetConnectionString("DefaultConnection")}";
+                //using var connection = new SqlConnection(connectionString);
                 connection.Open();
                 ViewBag.DatabaseStatus = "Database connection successful.";
             }
